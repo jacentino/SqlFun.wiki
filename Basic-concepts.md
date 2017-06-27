@@ -1,5 +1,4 @@
 How to represent queries in code?
-
 Of course, as functions. Query parameters should be reflected as function parameters, their results as function result types. 
 
 E.g. the query
