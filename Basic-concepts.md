@@ -37,7 +37,7 @@ Couple of function can be grouped in a module:
         let getPosts: int -> DataContext -> Post list = ...
         let getComments: int -> DataContext -> Comment list = ...
 
-Since all module variables are evaluated during the first access to its contents, we some level of type safety for free.
+Since all module variables are evaluated during the first access to its contents, we obtain some level of type safety for free.
 
 
       
