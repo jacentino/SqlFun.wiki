@@ -38,7 +38,7 @@ Couple of functions can be grouped in a module:
         let getComments: int -> IDbConnection-> Comment list = ...
 
 We don't need any cache. Assigning to variables is perfectly enough.
-And, since all module variables are evaluated during the first access to its contents, we obtain some level of type safety for free.
+And, since all module variables are evaluated during the first access to its contents, we obtain some level of type safety almost for free (one unit test per module is needed).
 
 
       
