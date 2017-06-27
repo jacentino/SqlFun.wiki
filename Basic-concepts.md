@@ -26,18 +26,19 @@ It generates:
 * all needed type conversions
 * command execution
 
-But it doesn't cache generated function. Assigning to a variable should be enough.
+But it doesn't cache generated function.
 
 A side-effect of code generation is a validation of sql commands and all necessary type checking (i.e. if function parameter types match query parameter types and if function and query results are compatible).
 
-Couple of function can be grouped in a module:
+Couple of functions can be grouped in a module:
 
     module Blogging =     
         let getBlog: int -> IDbConnection-> Blog = ...
         let getPosts: int -> IDbConnection-> Post list = ...
         let getComments: int -> IDbConnection-> Comment list = ...
 
-Since all module variables are evaluated during the first access to its contents, we obtain some level of type safety for free.
+We don't need any cache. Assigning to variables is perfectly enough.
+And, since all module variables are evaluated during the first access to its contents, we obtain some level of type safety for free.
 
 
       
