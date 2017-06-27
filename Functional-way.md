@@ -38,7 +38,7 @@ The solution lies in category theory. Functions of type `DataContext -> 't` are 
         do! insertTags postId tags
     } |> run
 
-The prefferable way is to use both async and reader:
+The preferrable way is to use both async and reader:
 
     asyncdb {
         let! postId = insertPost id
@@ -47,7 +47,7 @@ The prefferable way is to use both async and reader:
 
 Why should we care?
 
-It's all about composability. Side effercts kill it.
+It's all about composability. Side effects kill it.
 
 Synchronous query function is completely non-composable.
 
