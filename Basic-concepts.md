@@ -10,11 +10,11 @@ E.g. the query:
 
 could be implemented as a function of type:
 
-    int -> DataContext-> Blog
+    int -> IDbConnection-> Blog
 
 SqlFun alows to generate such a function:
 
-    let getBlog: int -> DataContext -> Blog = 
+    let getBlog: int -> IDbConnection-> Blog = 
         sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
              from Blog 
              where id = @id"
@@ -33,9 +33,9 @@ A side-effect of code generation is a validation of sql commands and all necessa
 Couple of function can be grouped in a module:
 
     module Blogging =     
-        let getBlog: int -> DataContext -> Blog = ...
-        let getPosts: int -> DataContext -> Post list = ...
-        let getComments: int -> DataContext -> Comment list = ...
+        let getBlog: int -> IDbConnection-> Blog = ...
+        let getPosts: int -> IDbConnection-> Post list = ...
+        let getComments: int -> IDbConnection-> Comment list = ...
 
 Since all module variables are evaluated during the first access to its contents, we obtain some level of type safety for free.
 
