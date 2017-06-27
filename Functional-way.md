@@ -21,7 +21,8 @@ is definitely not functional, since it relies on stateful resource. The solution
 
     let blog = getBlog id |> run
 
-It's pretty easy to implement - actually `run` function contains similar code as criticized above, but what about running more than one query on one open connection?
+It's pretty easy to implement - actually `run` function contains similar code as criticized one, but it's hidden. 
+What about running more than one query on one open connection?
 Code like this:
 
     (fun ctx ->
