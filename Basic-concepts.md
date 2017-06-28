@@ -1,6 +1,6 @@
-How to represent queries in code?
+How to represent query in code?
 
-Of course, as functions. Query parameters could be reflected as function parameters, their results as function return types. 
+Of course, as function. Query parameters could be reflected as function parameters, its result as function return type. 
 
 E.g. the query:
 
@@ -26,7 +26,7 @@ SqlFun alows to generate such a function:
 where `sql` is a function responsible for building query functions using runtime code generation.
 It generates:
 * mappings between function parameters and query parameters
-* mappings between function result and query result
+* mappings between query result and function result
 * all needed type conversions
 * command execution
 
