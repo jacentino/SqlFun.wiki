@@ -6,11 +6,13 @@ Connection are used in two contexts - when query code is generated, and when que
 
 In the first case the connection creator function is wired-up by defining two functions:
 
-    let sql commandText = Queries.sql createConnection Queries.defaultParamBuilder commandText
+    let sql commandText = 
+        Queries.sql createConnection Queries.defaultParamBuilder commandText
 
 that generates code executing inline sql,
 
-    let storedproc name = Queries.storedproc createConnection Queries.defaultParamBuilder name
+    let storedproc name = 
+        Queries.storedproc createConnection Queries.defaultParamBuilder name
 
 generating code for stored procedure execution.
 
