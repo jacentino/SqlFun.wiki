@@ -1,6 +1,6 @@
 How to represent queries in code?
 
-Of course, as functions. Query parameters should be reflected as function parameters, their results as function results. 
+Of course, as functions. Query parameters could be reflected as function parameters, their results as function return types. 
 
 E.g. the query:
 
