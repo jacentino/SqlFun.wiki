@@ -12,9 +12,13 @@ could be implemented as a function of type:
 
     int -> IDbConnection-> Blog
 
+Actually, instead of `IDbConnection`, SqlFun uses `DataContext` type, encapsulating connection and transaction:
+
+    int -> DataContext -> Blog
+
 SqlFun alows to generate such a function:
 
-    let getBlog: int -> IDbConnection-> Blog = 
+    let getBlog: int -> DataContext -> Blog = 
         sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
              from Blog 
              where id = @id"
@@ -33,9 +37,9 @@ A side-effect of code generation is a validation of sql commands and all necessa
 Couple of functions can be grouped in a module:
 
     module Blogging =     
-        let getBlog: int -> IDbConnection-> Blog = ...
-        let getPosts: int -> IDbConnection-> Post list = ...
-        let getComments: int -> IDbConnection-> Comment list = ...
+        let getBlog: int -> DataContext -> Blog = ...
+        let getPosts: int -> DataContext -> Post list = ...
+        let getComments: int -> DataContext -> Comment list = ...
 
 We don't need any cache. Assigning to variables is perfectly enough.
 And, since all module variables are evaluated during the first access to its contents, we obtain some level of type safety almost for free (one unit test per module is needed).
