@@ -23,7 +23,8 @@ is definitely not functional, since it relies on stateful resource. The solution
 
 It's pretty easy to implement - actually `run` function contains similar code as the criticized one, and the ugly part is hidden. 
 
-What about running more than one query on one open connection?
+But what about running more than one query on one open connection?
+
 Defining some additional function allows it:
 
     (fun ctx ->
