@@ -17,11 +17,11 @@ Unfortunately, it's not enough. There is another problem - connection management
         ...
     }
 
-is definitely not functional, since it relies on stateful resource. The solution is to encapsulate connection lifecycle management in some function.
+is definitely not functional, since it relies on stateful resource. The solution is to encapsulate connection lifecycle management in some function:
 
     let blog = getBlog id |> run
 
-It's pretty easy to implement - actually `run` function contains similar code as criticized one, but it's hidden. 
+It's pretty easy to implement - actually `run` function contains similar code as the criticized one, but the ugly part hidden. 
 What about running more than one query on one open connection?
 Code like this:
 
@@ -30,7 +30,8 @@ Code like this:
         insertTags postId tags)
     |> run
 
-resolves a problem, but doesn't look nice.
+allows it, but doesn't look nice.
+
 The solution lies in category theory. Functions of type `DataContext -> 't` are examples of Reader monad, and it's possible to define computation expression for composing them, like this:
 
     dbaction {
@@ -49,7 +50,7 @@ Why should we care?
 
 It's all about composability. Side effects kill it.
 
-Synchronous query function is completely non-composable.
+Synchronous queryfunction is completely non-composable.
 
 Asynchronous function with manual connection mamagement is composable only within `use` statement.
 
