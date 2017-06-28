@@ -4,7 +4,7 @@ In Haskell, every impure function must return IO. Its closest equivalent in F# i
 
 Defining all query functions asynchronous, makes the code more functional:
 
-    let getBlog: int -> IDbConneciton-> Blog Async = 
+    let getBlog: int -> DataContext -> Blog Async = 
         sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
              from Blog 
              where id = @id"
@@ -12,8 +12,8 @@ Defining all query functions asynchronous, makes the code more functional:
 Unfortunately, it's not enough. There is another problem - connection management. Code like this:
 
     async {
-        use con = createConnection()
-        let! blog = getBlog id con
+        use ctx = createDataContext()
+        let! blog = getBlog id ctx
         ...
     }
 
@@ -27,14 +27,14 @@ But what about running more than one query on one open connection?
 
 Defining some additional function allows it:
 
-    (fun con ->
-        let postId = insertPost post con
-        insertTags postId tags con)
+    (fun ctx ->
+        let postId = insertPost post ctx
+        insertTags postId tags ctx)
     |> run
 
 but doesn't look nice.
 
-The solution lies in category theory. Functions of type `IDbConnection -> 't` are examples of Reader monad, and it's possible to define computation expression for composing them, like this:
+The solution lies in category theory. Functions of type `DataContext -> 't` are examples of Reader monad, and it's possible to define computation expression for composing them, like this:
 
     dbaction {
         let! postId = insertPost id
