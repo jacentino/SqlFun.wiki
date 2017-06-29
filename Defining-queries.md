@@ -12,11 +12,11 @@ Typically, these functions are used to define variables of modules, responsible 
 
     module Blogging = 
         
-        let getBlog: int -> DataContext -> Blog = 
-            sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy
-                 from Blog 
-                 where id = @id"
+       let getBlog: int -> DataContext -> Blog = 
+           sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy
+                from Blog 
+                where id = @id"
 
-        let findPosts: PostSearchCriteria -> DataContext -> (int * unit * Post list) =
-            storedproc "FindPosts"
+       let findPosts: PostSearchCriteria -> DataContext -> (int * unit * Post list) =
+           storedproc "FindPosts"
 
