@@ -1,8 +1,8 @@
-The first step is to define parameterless function creating a database connection
+The first step is to define parameterless function creating a database connection:
 
     let createConnection () = new SqlConnection(connectionString)
 
-Connection are used in two contexts - when query code is generated, and when query functions are executed.
+Connections are used in two contexts - when query code is generated, and when query functions are executed.
 
 In the first case the connection creator function is wired-up by defining two functions:
 
