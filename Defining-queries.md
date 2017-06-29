@@ -1,3 +1,5 @@
+## Query functions
+
 SqlFun provides two functions responsible for defining queries:
 
     sql<'q> (commandText: string): 'q
@@ -20,3 +22,32 @@ Typically, these functions are used to define variables of modules, responsible 
        let findPosts: PostSearchCriteria -> DataContext -> (int * unit * Post list) =
            storedproc "FindPosts"
 
+## Parameters
+
+Function parameters are mapped to query parameters. Valid parametr types are:
+
+* basic types
+* enums
+* records
+* tuples
+* lists of records (for MsSql extension)
+* lists of basic types (for PostgreSQL extension)
+* options
+
+Tuple elements and parameters of basic types are mapped positionally, fields of records are mapped by name.
+When mapping records with fields of record type, hierarchy is not reflected in name, unless you use the `Prefixed` attribute. Each query parameter must be reflected by some function parameter.
+
+## Results
+
+Query results are mapped to function return types. Valid return types are:
+
+* basic types
+* enums
+* records
+* tuples (used for queries returning multiple results)
+* lists of records
+* lists of tuples
+* options
+
+Each return type element must be represented by some result value, except record fields of type `list`. They are meant as 
+a basis for result transformations, e.g. joining two lists by key, etc.
