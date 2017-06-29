@@ -9,7 +9,7 @@ In the first case the connection creator function is wired-up by defining two fu
     let sql commandText = 
         Queries.sql createConnection Queries.defaultParamBuilder commandText
 
-that generates code executing inline sql,
+that generates code executing inline sql, and:
 
     let storedproc name = 
         Queries.storedproc createConnection Queries.defaultParamBuilder name
