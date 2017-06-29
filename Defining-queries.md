@@ -22,6 +22,8 @@ Typically, these functions are used to define variables of modules, responsible 
        let findPosts: PostSearchCriteria -> DataContext -> (int * unit * Post list) =
            storedproc "FindPosts"
 
+The one common constraint of query function is, that it must have a parameter of the `IDbConnection` type (potentially indirectly) and if it can be executed within a transaction, `IDbTransaction` type parameter. For convenience, there is the `DataContext` structure, that satisfies these constraints, since it contains fields of these type.
+
 ## Parameters
 
 Function parameters are mapped to query parameters. Valid parametr types are:
