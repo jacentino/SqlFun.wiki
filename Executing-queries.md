@@ -1,4 +1,4 @@
-The preferrable way of executing queries is to pass a query function to one of these methods:
+To execute query, open connection to database is needed. To provide it, we can use one of query execution methods:
 
     let blog = getBlog id |> run
 
@@ -11,7 +11,7 @@ for synchronous execution, or
 
 for asynchronous one.
 
-When mor than one query should be executed in context of one open connection, the function with `DataContext` parameter can be defined:
+When more than one query should be executed in context of one open connection, the function with `DataContext` parameter can be defined:
 
     let insertPostWithTags (p: Post) (ctx: DataContext) = 
         let postId = insertPost p ctx
@@ -19,7 +19,7 @@ When mor than one query should be executed in context of one open connection, th
 
     insertPostWithTags p |> run
 
-But there is some better approach. Functions of type `DataContext -> 't` are examples of Reader monad and it's possible to create co,mputation expression for them:
+But there is even better approach. Functions of type `DataContext -> 't` are examples of Reader monad and it's possible to create co,mputation expression for them:
 
     dbaction {
         let! postId = insertPost p
@@ -33,3 +33,4 @@ There is also asynchronous version:
         do! insertTags postId p.tags
     } |> runAsync |> Async.Start
 
+Of course, nothing prevents you from creating connection manually, and execute query within `use` block, but I strongly believe, that it's not a proper way of doing things in functional language.
