@@ -26,17 +26,6 @@ for synchronous execution, and:
 
 for asynchronous execution.
 
-The preferrable way of executing queries is to pass a query function to one of these methods:
-
-    let blog = getBlog id |> run
-
-or
-
-    async {
-        let! blog = getBlog id |> runAsync
-        ...
-    }
-
 Although we strongly encourage you to follow this approach, you can do it different way too.
 E.g. the code like below works as well:
 
