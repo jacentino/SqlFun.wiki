@@ -26,8 +26,7 @@ for synchronous execution, and:
 
 for asynchronous execution.
 
-Although we strongly encourage you to follow this approach, you can do it different way too.
-E.g. the code like below works as well:
+Of course, it's possible to create DataContext and ustilize it within the `use` statement:
 
     let createDataContext () = 
         let c = createConnection()
@@ -38,3 +37,4 @@ E.g. the code like below works as well:
     let blog = getBlog id ctx
     ...
     
+but I don'r recomend this approach.
