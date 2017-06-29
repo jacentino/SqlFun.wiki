@@ -5,7 +5,7 @@ SqlFun is a tool for writing data access code in F#.
 
 [Functional way](https://github.com/jacentino/SqlFun/wiki/Functional-way)
 
-## Details
+## How it works
 
 [Connection management](https://github.com/jacentino/SqlFun/wiki/Connection-management)
 
