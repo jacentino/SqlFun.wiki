@@ -17,6 +17,6 @@ Typically, these functions are used to define variables of modules, responsible 
                  from Blog 
                  where id = @id"
 
-        let findPosts: (PostSearchCriteria * SignatureSearchCriteria) -> DataContext -> (int * unit * Post list) =
+        let findPosts: PostSearchCriteria -> DataContext -> (int * unit * Post list) =
             storedproc "FindPosts"
 
