@@ -33,4 +33,4 @@ There is also asynchronous version:
         do! insertTags postId p.tags
     } |> runAsync |> Async.Start
 
-Of course, nothing prevents you from creating connection manually, and execute query within `use` block, but I strongly believe, that it's not a proper way of doing things in functional language.
+Of course, nothing prevents you from creating connection manually, and executing query within `use` block, but I strongly believe, that it's not a proper way of doing things in functional language.
