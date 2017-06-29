@@ -13,7 +13,7 @@ Typically, these functions are used to define variables of modules, responsible 
     module Blogging = 
         
         let getBlog: int -> DataContext -> Blog = 
-            sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+            sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy
                  from Blog 
                  where id = @id"
 
