@@ -20,7 +20,7 @@ In the second case another two functions must be defined:
 
     let run f = DataContext.run createConnection f
 
-for synchronous execution,
+for synchronous execution, and:
 
     let runAsync f = DataContext.runAsync createConnection f
 
