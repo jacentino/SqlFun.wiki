@@ -49,4 +49,3 @@ E.g. the code like below works as well:
     let blog = getBlog id ctx
     ...
     
-but it's not functional and harder to compose.
