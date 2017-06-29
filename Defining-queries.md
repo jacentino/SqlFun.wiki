@@ -35,7 +35,7 @@ Function parameters are mapped to query parameters. Valid parametr types are:
 * options
 
 Tuple elements and parameters of basic types are mapped positionally, fields of records are mapped by name.
-When mapping records with fields of record type, hierarchy is not reflected in name, unless you use the `Prefixed` attribute. Each query parameter must be reflected by some function parameter.
+When mapping records with fields of record type, hierarchy is not reflected in name, unless the `Prefixed` attribute is used. Each query parameter must be reflected by some function parameter.
 
 ## Results
 
