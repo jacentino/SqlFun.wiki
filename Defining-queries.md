@@ -2,12 +2,12 @@ SqlFun provides two functions responsible for defining queries:
 
     sql<'q> (commandText: string): 'q
 
-that generates a function of type `'q`, that executes query specified by the `commandText` parameter.
+that generates a function of type `'q` executing query specified by the `commandText` parameter.
 The second function:
 
     storedproc<'q> (procedureName: string): `q
 
-generates a function of type `'q`, that executes stored procedure specified by `procedureName` parameter.
+that generates a function of type `'q` executing stored procedure specified by `procedureName` parameter.
 Typically, these functions are used to define variables of modules, responsible for data access:
 
     module Blogging = 
