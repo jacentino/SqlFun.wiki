@@ -8,13 +8,9 @@ Most transformations fall into three categories.
 
 Function, returning two results, must return tuple:
 
-    let getBlogWithPosts: int -> DataContext -> Blog * Post list = 
-        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
-             from Blog 
-             where id = @id;
-             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
-             from post 
-             where blogId = @id"
+    let getPostsWithTags: int -> DataContext -> Post * Tag list = 
+        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
+             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
 
 The result can be transformed with the `join` function:
 
