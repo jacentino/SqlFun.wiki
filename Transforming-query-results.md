@@ -32,6 +32,18 @@ The query function may be async. In this case, the transformation looks quite si
 
 ## Group rows of one denormalized result by some columns
 
+The result, that is a product, can be represented as a list of tuples:
+
+
+
+    let getPostsWithTags: int -> DataContext -> (Post * Tag) list = 
+        sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
+                   t.postId as item_postId, t.name as item_name
+            from post p left join tag t on t.postId = p.id
+            where p.id = @id" 
+
+It can be transformed using grouping by first item of a tuple:
+
     let getPostsWithTags: int -> DataContext -> Post list = 
         sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
                    t.postId as item_postId, t.name as item_name
