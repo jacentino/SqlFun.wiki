@@ -18,30 +18,30 @@ Function, returning two results, must return tuple:
 
 The result can be transformed with the `join` function:
 
-    let getBlogWithPosts: int -> DataContext -> Blog = 
-        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
-             from Blog 
-             where id = @id;
-             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
-             from post 
-             where blogId = @id"
-        >> join (fun b -> b.id) (fun p -> p.blogId) (fun b pl -> { b with posts = pl })
-        |> curry
+    let getPostsWithTags: int -> DataContext -> Post list = 
+        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
+             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
+        >> join Post.Id Tag.PostId (Post.withTags id)
+        |> curry 
 
 One drawback of the usage of `>>` operator is, that it accepts one-arg functions only. Therefore, a call to the `curry` function is needed to make possible use of two parameters.
 
 The query function may be async. In this case, the transformation looks quite similar:
 
-    let getBlogWithPosts: int -> DataContext -> Blog Async = 
-        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
-             from Blog 
-             where id = @id;
-             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
-             from post 
-             where blogId = @id"
-        >> mapAsync (join (fun b -> b.id) (fun p -> p.blogId) (fun b pl -> { b with posts = pl }))
-        |> curry
+    let getPostsWithTags: int -> DataContext -> Post list Async = 
+        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
+             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
+        >> mapAsync (join Post.Id Tag.PostId (Post.withTags id))
+        |> curry 
 
 ## Group rows of one denormalized result by some columns
+
+    let getPostsWithTags: int -> DataContext -> Post list = 
+        sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
+                   t.postId as item_postId, t.name as item_name
+            from post p left join tag t on t.postId = p.id
+            where p.id = @id" 
+        >> group (Post.withTags aliasedAsItem)       
+        |> curry
 
 ## Consolidate many results to one root object
