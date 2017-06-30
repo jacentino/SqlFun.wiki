@@ -21,8 +21,8 @@ CRUD templates
 
 Composite queries
 
-Conversions
+Custom conversions
 
-MS SQL 
+MS SQL specific features
 
-PostgreSQL 
+PostgreSQL specific features
