@@ -40,5 +40,5 @@ The query function may be async. In this case, the transformation looks quite si
              select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
              from post 
              where blogId = @id"
-        >> mapAsync(join (fun b -> b.id) (fun p -> p.blogId) (fun b pl -> { b with posts = pl }))
+        >> mapAsync (join (fun b -> b.id) (fun p -> p.blogId) (fun b pl -> { b with posts = pl }))
         |> curry
