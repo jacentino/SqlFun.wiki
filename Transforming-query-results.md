@@ -2,10 +2,9 @@ The query result is always tabular. Even though ADO.NET allows to execute many S
 
 Fortunately, queries are functions and as such they can participate in functional composition. There is no need to prepare any complex, reflection-based mechanisms, only standard `>>` and `|>` operators are needed.
 
-Most transformations fall into three categories:
+Most transformations fall into three categories.
 
-* join two or more tabular results by some key and build hierarchical structure 
-* group rows of one denormalized result by some columns and build hierarchical structure
+## Join two or more tabular results by some key and build hierarchical structure 
 
 Function, returning two results, must return tuple:
 
@@ -42,3 +41,7 @@ The query function may be async. In this case, the transformation looks quite si
              where blogId = @id"
         >> mapAsync (join (fun b -> b.id) (fun p -> p.blogId) (fun b pl -> { b with posts = pl }))
         |> curry
+
+## Group rows of one denormalized result by some columns and build hierarchical structure
+
+## Consolidate many results to one root object
