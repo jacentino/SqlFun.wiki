@@ -4,7 +4,7 @@ Fortunately, queries are functions and as such they can participate in functiona
 
 Most transformations fall into three categories.
 
-## Join two or more tabular results by some key and build hierarchical structure 
+## Join two or more tabular results by some key
 
 Function, returning two results, must return tuple:
 
@@ -42,6 +42,6 @@ The query function may be async. In this case, the transformation looks quite si
         >> mapAsync (join (fun b -> b.id) (fun p -> p.blogId) (fun b pl -> { b with posts = pl }))
         |> curry
 
-## Group rows of one denormalized result by some columns and build hierarchical structure
+## Group rows of one denormalized result by some columns
 
 ## Consolidate many results to one root object
