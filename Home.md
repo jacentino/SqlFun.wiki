@@ -13,7 +13,7 @@ SqlFun is a tool for writing data access code in F#.
 
 [Executing queries](https://github.com/jacentino/SqlFun/wiki/Executing-queries)
 
-Trensforming query results
+Transforming query results
 
 ## Extensions
 
