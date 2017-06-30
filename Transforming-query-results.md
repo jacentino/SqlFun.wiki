@@ -5,5 +5,29 @@ Fortunately, queries are functions and as such they can participate in functiona
 Most transformations fall into two categories:
 
 * join two or more tabular results by some key and build hierarchical structure 
-* group one denormalized result by some columns and build hierarchical structure
+* group rows of one denormalized result by some columns and build hierarchical structure
+
+Function, returning two results, must return tuple:
+
+    let getBlogWithPosts: int -> DataContext -> Blog * Post list = 
+        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+             from Blog 
+             where id = @id;
+             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+             from post 
+             where blogId = @id"
+
+The result can be transformed with the 'join` function:
+
+    let getBlogWithPosts: int -> DataContext -> Blog = 
+        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+             from Blog 
+             where id = @id;
+             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+             from post 
+             where blogId = @id"
+        >> join (fun b -> b.id) (fun p -> p.blogId) (fun b pl -> { b with posts = pl })
+        |> curry
+
+
 
