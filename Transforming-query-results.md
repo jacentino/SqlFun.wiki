@@ -52,7 +52,7 @@ It can be transformed using grouping by first item of a tuple:
         >> group (fun p t -> { p with tags = aliasedAsItem t })       
         |> curry
 
-In the example above, there are two 'name' columns. To make it possible to use aliasing, we use aliasedAsItem function, that allows to use item_<column name> aliases for detail data. 
+In the example above, there are two 'name' columns. To make it possible to use aliasing, we use aliasedAsItem function, that allows to use item_{column name} aliases for detail data. 
 
 ## Consolidate many results to one root object
 
