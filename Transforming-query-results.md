@@ -30,6 +30,19 @@ The query function may be async. In this case, the transformation looks quite si
         >> mapAsync (join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t }))
         |> curry 
 
+Sometimes more, tahn two results should be joined. In this case we can use function that combine joins:
+
+    let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
+        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
+             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
+             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
+        >> combineJoins 
+            (join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t })) 
+            (join (fun p -> p.id) (fun c -> c.postId) (fun p c -> { p with comments = Tooling.buildTree c} ))
+        |> curry 
+
+The `combineJoins` function perform first join and passes its output to the second join. There are also `combineJoins3` and `combineJoins4` functions.
+
 ## Group rows of one denormalized result by some columns
 
 The result, that is a product, can be represented as a list of tuples:
@@ -52,7 +65,7 @@ It can be transformed using grouping by first item of a tuple:
         >> group (fun p t -> { p with tags = aliasedAsItem t })       
         |> curry
 
-In the example above, there are two 'name' columns. To make it possible to use aliasing, we use `aliasedAsItem` function, that allows to use item_{column name} aliases for detail data. 
+In the example above, there are two 'name' columns. To make it possible to use aliasing, we use `aliasedAsItem` function, that allows to use item_{column name} aliases for detail data. There are also `group3` and `group4` functions.
 
 ## Consolidate many results to one root object
 
