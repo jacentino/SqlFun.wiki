@@ -17,7 +17,7 @@ SqlFun is a tool for writing data access code in F#.
 
 ## Extensions
 
-CRUD templates
+[CRUD templates](https://github.com/jacentino/SqlFun/wiki/CRUD-templates)
 
 Composite queries
 
