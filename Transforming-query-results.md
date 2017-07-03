@@ -17,8 +17,8 @@ The result can be transformed with the `join` function:
     let getPostsWithTags: int -> DataContext -> Post list = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
              select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
-        >> join Post.Id Tag.PostId (Post.withTags id)
-        |> curry 
+        >> join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t })
+        |> curry  
 
 One drawback of the usage of `>>` operator is, that it accepts one-arg functions only. Therefore, a call to the `curry` function is needed to make possible use of two parameters.
 
@@ -27,7 +27,7 @@ The query function may be async. In this case, the transformation looks quite si
     let getPostsWithTags: int -> DataContext -> Post list Async = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
              select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
-        >> mapAsync (join Post.Id Tag.PostId (Post.withTags id))
+        >> mapAsync (join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t }))
         |> curry 
 
 ## Group rows of one denormalized result by some columns
@@ -49,7 +49,7 @@ It can be transformed using grouping by first item of a tuple:
                    t.postId as item_postId, t.name as item_name
             from post p left join tag t on t.postId = p.id
             where p.id = @id" 
-        >> group (Post.withTags aliasedAsItem)       
+        >> group (fun p t -> { p with tags = asliasedAsItem t })       
         |> curry
 
 ## Consolidate many results to one root object
