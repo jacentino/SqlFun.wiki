@@ -49,7 +49,19 @@ It can be transformed using grouping by first item of a tuple:
                    t.postId as item_postId, t.name as item_name
             from post p left join tag t on t.postId = p.id
             where p.id = @id" 
-        >> group (fun p t -> { p with tags = asliasedAsItem t })       
+        >> group (fun p t -> { p with tags = aliasedAsItem t })       
         |> curry
 
 ## Consolidate many results to one root object
+
+When reading one object and some detail data, no joining or grouping is needed. In this case, we can use ordinary function:
+
+    let getBlogWithPosts: int -> DataContext -> Blog = 
+        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+             from Blog 
+             where id = @id;
+             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+             from post 
+             where blogId = @id"
+        >> (fun b p -> { b with posts = p })
+        |> curry
