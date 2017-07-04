@@ -12,4 +12,22 @@ Of course, the criteria changeability can be achieved with some smart combinatio
              end
 
 The ugly truth is, that whenever a `@param is null` or `order by case` is used, **the query optimizer abandons use of indexes** (at least when we use MS SQL).  
-With SqlFun, it's easy to replace parameter-based ordering with dynamic SQL generation, since the command is an ordinary string, but managing changeable `where` is harder, because the query function must be provided with variable parameter list.
+With SqlFun, it's easy to replace parameter-based ordering with dynamic SQL generation, since the command is an ordinary string, but managing changeable `where` clause is harder, because the query function must be provided with variable parameter list.
+
+SqlFun provides a simple mechanism of composition, based on notion of query part:
+
+    type QueryPart = 
+        abstract member Combine: string -> 't
+
+where the parameter is a query template and return value is a query function. The whole point is to define `Combine` method:
+
+    type FilterByName(string name, next: QueryPart) =
+        inherit QueryPart
+
+        override this.Combine (template: string) : 't = 
+            let exp = template |> expandTemplate "WHERE-CLAUSE" " and " "name like '%' + @name + '%'"
+            let f = this.Combine<string -> 't> exp
+            f name
+
+by passing to next query part modified command template and modified function type, i.e. with additional parameter, then applying provided parameter value to returned function.  
+The last query part should be an object of the `FinalQueryPart`, that generates needed function and **caches** it.
