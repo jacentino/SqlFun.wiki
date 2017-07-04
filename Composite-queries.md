@@ -41,7 +41,7 @@ At first sight, this technique is overkill. And it is, if applied to one paramet
         | CreatedAfter of DateTime
         | CreatedBefore of DateTime
 
-type FilterPostsPart(criteria: PostCriteria list, next: QueryPart) =
+    type FilterPostsPart(criteria: PostCriteria list, next: QueryPart) =
         inherit ListQueryPart<PostCriteria>(criteria, next) 
 
         override this.CombineItem template item remainingItems: 't = 
