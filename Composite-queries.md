@@ -34,3 +34,38 @@ The last query part should be an object of the `FinalQueryPart`, that generates 
 
 At first sight, this technique is overkill. And it is, if applied to one parameter. But if we apply it to five parameters, using list of discriminated unions, it starts to make sense:
 
+    type PostCriteria =
+        | TitleContains of string
+        | ContentContains of string
+        | AuthorIs of string
+        | CreatedAfter of DateTime
+        | CreatedBefore of DateTime
+
+type FilterPostsPart(criteria: PostCriteria list, next: QueryPart) =
+        inherit ListQueryPart<PostCriteria>(criteria, next) 
+
+        override this.CombineItem template item remainingItems: 't = 
+            match item with
+            | TitleContains title ->
+                let exp = template |> expandWhere "title like '%' + @title + '%'"
+                let f = this.CombineList<string -> 't> exp remainingItems
+                f title
+            | ContentContains content ->
+                let exp = template |> expandWhere "content like '%' + @content + '%'"
+                let f = this.CombineList<string -> 't> exp remainingItems
+                f content
+            | AuthorIs author ->
+                let exp = template |> expandWhere "author = @author"
+                let f = this.CombineList<string -> 't> exp remainingItems
+                f author
+            | CreatedAfter date -> 
+                let exp = template |> expandWhere "createdAt >= @date"
+                let f = this.CombineList<DateTime -> 't> exp remainingItems
+                f date
+            | CreatedBefore date -> 
+                let exp = template |> expandWhere "createdAt <= @date"
+                let f = this.CombineList<DateTime -> 't> exp remainingItems
+                f date
+
+    let filterPostsBy =     
+        FilterPostsPart |> curry
