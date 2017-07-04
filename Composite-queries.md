@@ -31,3 +31,6 @@ where the parameter is a query template and return value is a query function. Th
 
 by passing to next query part modified command template and modified function type, i.e. with additional parameter, then applying provided parameter value to returned function.  
 The last query part should be an object of the `FinalQueryPart`, that generates needed function and **caches** it.
+
+At first sight, this technique is overkill. And it is, if applied to one parameter. But if we apply it to five parameters, using list of discriminated unions, it starts to make sense:
+
