@@ -7,7 +7,7 @@ With SqlFun, you can use TVP-s even easier way, since you can use list of record
         sql "delete from tag where postId = @id;
              insert into tag (postId, name) select postId, name from @tags"
 
-Lists, that are parts of some record can be used too:
+Lists, that are parts of some record, can be used too:
 
     let updateTags: Post -> DataContext -> unit = 
         sql "delete from tag where postId = @id;
