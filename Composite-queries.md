@@ -22,17 +22,17 @@ SqlFun provides a simple mechanism of composition, based on recursive function t
 where the parameter is a query template and return value is a query function. The whole point is to define `Combine` method:
 
     type FilterByName(string name, next: QueryPart) =
-        inherit QueryPart
 
-        override this.Combine (template: string) : 't = 
-            let exp = template |> expandTemplate "WHERE-CLAUSE" " and " "name like '%' + @name + '%'"
-            let f = this.Combine<string -> 't> exp
-            f name
+        interface QueryPart with
+            override this.Combine (template: string) : 't = 
+                let exp = template |> expandTemplate "WHERE-CLAUSE" "where " " and " "name like '%' + @name + '%'"
+                let f = this.Combine<string -> 't> exp
+                f name
 
 by passing to next query part modified command template and modified function type, i.e. with additional parameter, then applying provided parameter value to returned function.  
-The last query part should be an object of the `FinalQueryPart`, that generates needed function and **caches** it.
+The last query part should be an object of the `FinalQueryPart`, that generates needed function and **caches** it.  
 
-At first sight, this technique is overkill. And it is, if applied to one parameter. But if we apply it to five parameters, using list of discriminated unions, it starts to make sense:
+At first sight, it's to much boilerplate. But this technique is not about ad-hoc querying, it's about building query DSL-s. If we apply it to five parameters, using list of discriminated unions, it starts to make much more sense:
 
     type PostCriteria =
         | TitleContains of string
@@ -67,5 +67,51 @@ At first sight, this technique is overkill. And it is, if applied to one paramet
                 let f = this.CombineList<DateTime -> 't> exp remainingItems
                 f date
 
-    let filterPostsBy =     
-        FilterPostsPart |> curry
+Composing with another query parts is fairly easy. Let's define query part for sorting posts
+
+    type PostSortOrder = 
+        | Title
+        | CreationDate
+        | Author
+        | Desc of PostSortOrder
+
+    type SortOrderQueryPart (orders: PostSortOrder list, next: QueryPart) =
+
+        interface QueryPart with 
+            override this.Combine template: 't = 
+                let cols = orders |> Seq.map getOrderSql |> String.concat ", "
+                let exp = template |> expandOrderBy cols
+                next.Combine exp
+
+Since class constructors can not be curried, we must define curried functions to make it possible to use function pipelining:
+
+    let filterPostsBy = FilterPostsPart |> curry
+
+    let sortPostsBy = SortOrderQueryPart |> curry
+
+Before we can use the `FinalQueryPart` class, we have to bind the function creating connection to it:
+
+    let createConnection () = new SqlConnection(connectionString)
+    
+    let buildQuery ctx = 
+        FinalQueryPart(ctx, createConnection, defaultParamBuilder)
+
+The last thing is to specify SQL template:
+
+    let selectPosts (next: QueryPart): Post list = 
+        next.Combine "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status
+                      from post p {{JOIN-CLAUSES}}
+                      {{WHERE-CLAUSE}}
+                      {{ORDER-BY-CLAUSE}}"
+
+And then, we can compose parts:
+
+    let findPosts (criteria: PostSearchCriteria list) (orders: PostSortOrder list) (ctx: DataContext) = 
+        ctx 
+        |> buildQuery
+        |> filterPostsBy criteria
+        |> sortPostsBy orders
+        |> selectPosts
+
+
+
