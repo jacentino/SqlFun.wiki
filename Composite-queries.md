@@ -84,7 +84,7 @@ Composing with another query parts is fairly easy. Let's define query part for s
                 let exp = template |> expandOrderBy cols
                 next.Combine exp
 
-Since class constructors can not be curried, we must define curried functions to make it possible to use function pipelining:
+Since class constructors can not be curried, we must define functions to make it possible to use pipelining:
 
     let filterPostsBy = FilterPostsPart |> curry
 
@@ -97,7 +97,7 @@ Before we can use the `FinalQueryPart` class, we have to bind the function creat
     let buildQuery ctx = 
         FinalQueryPart(ctx, createConnection, defaultParamBuilder)
 
-The last thing is to specify SQL template:
+The last step is to specify SQL template:
 
     let selectPosts (next: QueryPart): Post list = 
         next.Combine "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status
@@ -122,4 +122,4 @@ Or without sorting:
         |> filterPostsBy criteria
         |> selectPosts
 
-One downside of composite queries is, that they are not generated during module initialization, but during their first use, and as such, they don't participate in usual SqlFun type safety mechanisms. Thus, each of them should have it's own tests defined.
+The downside of composite queries is, that they are not generated during module initialization, but during their first use, and as such, they don't participate in usual SqlFun type safety mechanisms. Thus, each of them should have it's own tests defined.
