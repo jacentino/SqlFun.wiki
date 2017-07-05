@@ -122,4 +122,4 @@ Or without sorting:
         |> filterPostsBy criteria
         |> selectPosts
 
-One downside of composite queries is, that they are not not generated during module initialization, but during their first use, and as such, they don't participate in usual SqlFun type safety mechanisms. Thus, each of them should have it's own test.
+One downside of composite queries is, that they are not generated during module initialization, but during their first use, and as such, they don't participate in usual SqlFun type safety mechanisms. Thus, each of them should have it's own tests defined.
