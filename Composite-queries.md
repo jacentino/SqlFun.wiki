@@ -101,7 +101,7 @@ The last thing is to specify SQL template:
 
     let selectPosts (next: QueryPart): Post list = 
         next.Combine "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status
-                      from post p {{JOIN-CLAUSES}}
+                      from post p
                       {{WHERE-CLAUSE}}
                       {{ORDER-BY-CLAUSE}}"
 
