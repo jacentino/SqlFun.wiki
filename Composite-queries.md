@@ -30,7 +30,8 @@ where the parameter is a query template and return value is a query function. Th
                 f name
 
 by passing to next query part modified command template and modified function type, i.e. with additional parameter, then applying provided parameter value to returned function.  
-The last query part should be an object of the `FinalQueryPart`, that generates needed function and **caches** it.  
+The last query part in a chain should be an object of the `FinalQueryPart`, that generates needed function and **caches** it.  
+The `expandTemplate placeholder clause separator value` function, used in the example above, allows to incrementally replace `{{placeholder}}` pattern in template with a value, adding a specified clause and separators when needed.
 
 At first sight, it's to much boilerplate. But this technique is not about ad-hoc querying, it's about building query DSL-s. If we apply it to five parameters, using list of discriminated unions, it starts to make much more sense:
 
@@ -113,5 +114,12 @@ And then, we can compose parts:
         |> sortPostsBy orders
         |> selectPosts
 
+Or without sorting:
 
+    let findPosts (criteria: PostSearchCriteria list) (ctx: DataContext) = 
+        ctx 
+        |> buildQuery
+        |> filterPostsBy criteria
+        |> selectPosts
 
+One downside of composite queries is, that they are not not generated during module initialization, but during their first use, and as such, they don't participate in usual SqlFun type safety mechanisms. Thus, each of them should have it's own test.
