@@ -80,3 +80,28 @@ When reading one object and some detail data, no joining or grouping is needed. 
              where blogId = @id"
         >> (fun b p -> { b with posts = p })
         |> curry
+
+## Transforming stored procedure result tuples
+
+There are two functions transforming tuples, returned from stored procedures:
+
+    resultOnly (map: 't -> 'u) (_: int, (), result: 't)
+
+that ignores return code and output parameters, and returns query results with possible mapping function,
+
+    outParamsOnly (_: int, outParams, ())
+
+that ignores return code and results, and returns output parameters.
+They can be used called the same way, as other transformations:
+
+   let findPosts: (PostSearchCriteria * SignatureSearchCriteria) -> DataContext -> Post list =
+        storedproc "FindPosts"
+        >> resultOnly id 
+        |> curry
+
+or in asynchronous mode:
+
+   let findPosts: (PostSearchCriteria * SignatureSearchCriteria) -> DataContext -> Post list Async =
+        storedproc "FindPosts"
+        >> mapAsync (resultOnly id)
+        |> curry
