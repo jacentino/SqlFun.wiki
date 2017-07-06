@@ -4,7 +4,7 @@ The first step is to define parameterless function creating a database connectio
 
 Connections are used in two contexts - when query code is generated, and when query functions are executed.
 
-In the first case the connection creator function is wired-up by defining two functions:
+In the first case the connection creation function is wired-up by defining three functions:
 
     let sql commandText = 
         Queries.sql createConnection Queries.defaultParamBuilder commandText
@@ -14,7 +14,11 @@ that generates code executing inline sql, and:
     let storedproc name = 
         Queries.storedproc createConnection Queries.defaultParamBuilder name
 
-generating code for stored procedure execution.
+generating code for stored procedure execution.  
+Additionally, when composite queries are used:
+
+    let buildQuery ctx = 
+        FinalQueryPart(ctx, createConnection, defaultParamBuilder)
 
 In the second case another two functions must be defined:
 
