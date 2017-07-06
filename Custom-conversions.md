@@ -27,4 +27,4 @@ Then, instead of defaultParamBuilder, the custom one should be used in configura
 
     let storedproc name = storedproc createConnection myParamBuilder name
 
-    let buildQuery ctx = FinalQueryPart(ctx, createConnection, defaultParamBuilder)
+    let buildQuery ctx = FinalQueryPart(ctx, createConnection, myParamBuilder)
