@@ -21,9 +21,10 @@ Firstly, the parameter builder function must be defined:
 
 Then, instead of defaultParamBuilder, the custom one should be used in configuration code:
 
-    let createConnection () = new SqlConnection(<your database connection string>)
+    let createConnection () = new SqlConnection(connectionString)
 
     let sql commandText = sql createConnection myParamBuilder commandText
 
     let storedproc name = storedproc createConnection myParamBuilder name
 
+    let buildQuery ctx = FinalQueryPart(ctx, createConnection, defaultParamBuilder)
