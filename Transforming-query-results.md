@@ -2,7 +2,7 @@ The query result is always tabular. Even though ADO.NET allows to execute many S
 
 Fortunately, queries are functions and as such they can participate in functional composition. There is no need to prepare any complex, reflection-based mechanisms, only standard `>>` and `|>` operators are needed.
 
-Most transformations fall into three categories.
+Most transformations fall into four categories.
 
 ## Join two or more tabular results by some key
 
