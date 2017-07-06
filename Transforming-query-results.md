@@ -94,14 +94,14 @@ that ignores return code and output parameters, and returns query results with p
 that ignores return code and results, and returns output parameters.
 They can be used called the same way, as other transformations:
 
-   let findPosts: (PostSearchCriteria * SignatureSearchCriteria) -> DataContext -> Post list =
+    let findPosts: (PostSearchCriteria * SignatureSearchCriteria) -> DataContext -> Post list =
         storedproc "FindPosts"
         >> resultOnly id 
         |> curry
 
 or in asynchronous mode:
 
-   let findPosts: (PostSearchCriteria * SignatureSearchCriteria) -> DataContext -> Post list Async =
+    let findPosts: (PostSearchCriteria * SignatureSearchCriteria) -> DataContext -> Post list Async =
         storedproc "FindPosts"
         >> mapAsync (resultOnly id)
         |> curry
