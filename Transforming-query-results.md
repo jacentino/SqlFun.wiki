@@ -87,7 +87,7 @@ There are two functions transforming tuples, returned from stored procedures:
 
     resultOnly (map: 't -> 'u) (_: int, (), result: 't)
 
-that ignores return code and output parameters, and returns query results with possible mapping function,
+that ignores return code and output parameters, and returns query results with possible mapping function, and:
 
     outParamsOnly (_: int, outParams, ())
 
