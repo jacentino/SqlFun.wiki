@@ -26,3 +26,7 @@ SqlFun is a tool for writing data access code in F#.
 [MS SQL specific features](https://github.com/jacentino/SqlFun/wiki/MS-SQL-specific-features)
 
 [PostgreSQL specific features](https://github.com/jacentino/SqlFun/wiki/PostgreSQL-specific-features)
+
+## Advanced topics
+
+Type safety
