@@ -25,4 +25,4 @@ Custom conversions
 
 [MS SQL specific features](https://github.com/jacentino/SqlFun/wiki/MS-SQL-specific-features)
 
-PostgreSQL specific features
+[PostgreSQL specific features](https://github.com/jacentino/SqlFun/wiki/PostgreSQL-specific-features)
