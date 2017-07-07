@@ -6,7 +6,7 @@ The code responsible for result transformations is full of lambdas, implementing
         >> join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t })
         |> curry  
 
-As it's not very readeable, defining static getters for key fields and setters for collections makes it cleaner:
+As it's not very readable, defining static getters for key fields and setters for collections makes it cleaner:
 
     type Post with
         static member Id (p: Post): int = p.id
