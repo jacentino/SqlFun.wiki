@@ -31,7 +31,7 @@ we define two structures:
 and define transformations slightly different:
 
     let buildCommentTree (cl: Comment PostRelated list) = 
-        cl |> List.map (fun c -> c.related) |> buildTree
+        cl |> Seq.map (fun c -> c.related) |> buildTree
 
     let getPostsWithComments: int -> DataContext -> Post list = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
