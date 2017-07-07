@@ -18,7 +18,7 @@ As it's not very readable, defining static getters for key fields and setters fo
     let getPostsWithTags: int -> DataContext -> Post list = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
              select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
-        >> join Post.Id Tag.PostId Post.withTags
+        >> join Post.Id Tag.PostId Post.WithTags
         |> curry  
 
 
