@@ -31,7 +31,7 @@ SqlFun is a tool for writing data access code in F#.
 
 [Type safety](https://github.com/jacentino/SqlFun/wiki/Type-safety)
 
-Helper functions
+Lambdas and readeability
 
 Query parameters
 
