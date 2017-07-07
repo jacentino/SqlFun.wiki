@@ -35,4 +35,4 @@ SqlFun is a tool for writing data access code in F#.
 
 Query parameters
 
-Result structures
+[Clean result structures](https://github.com/jacentino/SqlFun/wiki/Clean-result-structures)
