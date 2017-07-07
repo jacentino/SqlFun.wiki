@@ -28,6 +28,8 @@ we define two structures:
         modifiedBy: string option
     }
 
+and define transformations slightly different:
+
     let buildCommentTree (cl: Comment PostRelated list) = 
         cl |> List.map (fun c -> c.related) |> buildTree
 
