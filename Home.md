@@ -33,6 +33,4 @@ SqlFun is a tool for writing data access code in F#.
 
 [Lambdas and readeability](https://github.com/jacentino/SqlFun/wiki/Lambdas-and-readeability)
 
-Query parameters
-
 [Clean result structures](https://github.com/jacentino/SqlFun/wiki/Clean-result-structures)
