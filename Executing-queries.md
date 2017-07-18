@@ -19,7 +19,7 @@ When more than one query should be executed in context of one open connection, t
 
     insertPostWithTags p |> run
 
-But there is even better approach. Functions of type `DataContext -> 't` are examples of Reader monad and it's possible to create co,mputation expression for them:
+But there is even better approach. Functions of type `DataContext -> 't` are examples of Reader monad and it's possible to create computation expression for them. SqlFun provides one:
 
     dbaction {
         let! postId = insertPost p
