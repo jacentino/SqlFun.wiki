@@ -1,4 +1,4 @@
-To execute query, open connection to database is needed. To provide it, we can use one of query execution methods:
+To execute query, open connection to a database is needed. To provide it, we can use one of query execution methods:
 
     let blog = getBlog id |> run
 
