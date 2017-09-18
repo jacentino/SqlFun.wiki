@@ -9,7 +9,7 @@ In the first case the connection creation function is wired-up by defining some 
     let sql commandText = 
         Queries.sql createConnection None Queries.defaultParamBuilder commandText
 
-and
+and, if explicit timeouts must be specified:
 
     let sqlWithTimeout timeout commandText = 
         Queries.sql createConnection (Some timeout) Queries.defaultParamBuilder commandText
@@ -45,7 +45,7 @@ for synchronous execution, and:
 
 for asynchronous execution.
 
-Of course, it's possible to create DataContext and ustilize it within the `use` statement:
+Of course, it's possible to create DataContext and utilize it within the `use` statement:
 
     let createDataContext () = 
         let c = createConnection()
