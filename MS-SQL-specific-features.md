@@ -17,6 +17,6 @@ To make this feature available, you have to define sql and storedproc functions 
 
     let createConnection () = new SqlConnection(connectionString)
 
-    let sql command = MsSql.sql createConnection defaultParamBuilder command
+    let sql command = MsSql.sql createConnection None defaultParamBuilder command
 
-    let storedproc procName = MsSql.sql createConnection defaultParamBuilder command
+    let storedproc procName = MsSql.sql createConnection None defaultParamBuilder command
