@@ -4,21 +4,36 @@ The first step is to define parameterless function creating a database connectio
 
 Connections are used in two contexts - when query code is generated, and when query functions are executed.
 
-In the first case the connection creation function is wired-up by defining three functions:
+In the first case the connection creation function is wired-up by defining some functions:
 
     let sql commandText = 
-        Queries.sql createConnection Queries.defaultParamBuilder commandText
+        Queries.sql createConnection None Queries.defaultParamBuilder commandText
 
-that generates code executing inline sql, and:
+and
+
+    let sqlWithTimeout timeout commandText = 
+        Queries.sql createConnection (Some timeout) Queries.defaultParamBuilder commandText
+
+that generate code executing inline sql, and:
 
     let storedproc name = 
-        Queries.storedproc createConnection Queries.defaultParamBuilder name
+        Queries.storedproc createConnection None Queries.defaultParamBuilder name
+
+and 
+
+    let storedprocWithTimeout timeout name = 
+        Queries.storedproc createConnection (Some timeout) Queries.defaultParamBuilder name
 
 generating code for stored procedure execution.  
 Additionally, when composite queries are used:
 
     let buildQuery ctx = 
-        FinalQueryPart(ctx, createConnection, defaultParamBuilder)
+        FinalQueryPart(ctx, createConnection, None, defaultParamBuilder)
+
+and 
+
+    let buildQueryWithTimeout timeout ctx = 
+        FinalQueryPart(ctx, createConnection, Some timeout, defaultParamBuilder)
 
 In the second case another two functions must be defined:
 
@@ -41,4 +56,4 @@ Of course, it's possible to create DataContext and ustilize it within the `use` 
     let blog = getBlog id ctx
     ...
     
-but I don'r recomend this approach.
+but I don't recomend this approach.
