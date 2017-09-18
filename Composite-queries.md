@@ -95,7 +95,7 @@ Before we can use the `FinalQueryPart` class, we have to bind the function creat
     let createConnection () = new SqlConnection(connectionString)
     
     let buildQuery ctx = 
-        FinalQueryPart(ctx, createConnection, defaultParamBuilder)
+        FinalQueryPart(ctx, createConnection, None, defaultParamBuilder)
 
 The last step is to specify SQL template:
 
