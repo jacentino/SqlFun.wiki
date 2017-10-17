@@ -8,6 +8,6 @@ To make it work, you have to write initialization code another way:
 
     let createConnection () = new NpgsqlConnection(connectionString)
 
-    let sql commandText = NpgSql.sql createConnection defaultParamBuilder commandText
+    let sql commandText = NpgSql.sql createConnection None defaultParamBuilder commandText
 
-    let storedproc name = NpgSql.storedproc createConnection defaultParamBuilder name
+    let storedproc name = NpgSql.storedproc createConnection None defaultParamBuilder name
