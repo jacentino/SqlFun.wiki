@@ -1,5 +1,5 @@
 Sometimes return types of query functions are not 100% compliant with business logic needs. To define result transformations, we often need fields for foreign keys. These fields are usually usesles in business logic code. Of course, we can make a trade-off, and keep result structures a little bit polluted with data access needs, but there is a cleaner way. Instead of defining foreign key directly:
-
+```fsharp 
     type Comment = {
         id: int
         postId: int
@@ -10,9 +10,9 @@ Sometimes return types of query functions are not 100% compliant with business l
         modifiedAt: DateTime option
         modifiedBy: string option
     }
-
+```
 we define two structures:
-
+```fsharp 
     type PostRelated<'t> = {
         postId: int
         related: 't
@@ -27,9 +27,9 @@ we define two structures:
         modifiedAt: DateTime option
         modifiedBy: string option
     }
-
+```
 and define transformations slightly different:
-
+```fsharp 
     let buildCommentTree (cl: Comment PostRelated list) = 
         cl |> Seq.map (fun c -> c.related) |> buildTree
 
@@ -38,3 +38,4 @@ and define transformations slightly different:
              select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
     >> join (fun p -> p.id) (fun c -> c.postId) (fun p cl -> { p with comments = buildCommentTree cl })
     |> curry 
+```
