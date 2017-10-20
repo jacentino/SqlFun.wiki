@@ -1,6 +1,6 @@
 Sometimes writing arbitrary SQL command is not enough. Especially, when the query accepts complex, user-provided search criteria.
 Of course, the criteria changeability can be achieved with some smart combination of `NULL` checking and `CASE WHEN`:
-
+```sql
     select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy
     where (@name is null or name like '%' + @name + '%')
       and (@title is null or title like '%' + @title + '%')
@@ -10,17 +10,17 @@ Of course, the criteria changeability can be achieved with some smart combinatio
                  when @order = 2 then author
                  when @order = 3 then status
              end
-
+```
 The ugly truth is, that whenever a `@param is null` or `order by case` is used, **the query optimizer abandons use of indexes** (at least when we use MS SQL).  
 With SqlFun, it's easy to replace parameter-based ordering with dynamic SQL generation, since the command is an ordinary string, but managing changeable `where` clause is harder, because the query function must be provided with variable parameter list.
 
 SqlFun provides a simple mechanism of composition, based on recursive function type definition. The composition blocks are query parts:
-
+```fsharp 
     type QueryPart = 
         abstract member Combine: string -> 't
-
+```
 where the parameter is a query template and return value is a query function. The whole point is to define `Combine` method:
-
+```fsharp 
     type FilterByName(string name, next: QueryPart) =
 
         interface QueryPart with
@@ -28,13 +28,13 @@ where the parameter is a query template and return value is a query function. Th
                 let exp = template |> expandTemplate "WHERE-CLAUSE" "where " " and " "name like '%' + @name + '%'"
                 let f = this.Combine<string -> 't> exp
                 f name
-
+```
 by passing to next query part modified command template and modified function type, i.e. with additional parameter, then applying provided parameter value to returned function.  
 The last query part in a chain should be an object of the `FinalQueryPart`, that generates needed function and **caches** it.  
 The `expandTemplate placeholder clause separator value` function, used in the example above, allows to incrementally replace `{{placeholder}}` pattern in template with a value, adding a specified clause and separators when needed.
 
 At first sight, it's to much boilerplate. But this technique is not about ad-hoc querying, it's about building query DSL-s. If we apply it to five parameters, using list of discriminated unions, it starts to make much more sense:
-
+```fsharp 
     type PostCriteria =
         | TitleContains of string
         | ContentContains of string
@@ -67,9 +67,9 @@ At first sight, it's to much boilerplate. But this technique is not about ad-hoc
                 let exp = template |> expandWhere "createdAt <= @date"
                 let f = this.CombineList<DateTime -> 't> exp remainingItems
                 f date
-
+```
 Composing with another query parts is fairly easy. Let's define query part for sorting posts
-
+```fsharp 
     type PostSortOrder = 
         | Title
         | CreationDate
@@ -83,43 +83,43 @@ Composing with another query parts is fairly easy. Let's define query part for s
                 let cols = orders |> Seq.map getOrderSql |> String.concat ", "
                 let exp = template |> expandOrderBy cols
                 next.Combine exp
-
+```
 Since class constructors can not be curried, we must define functions to make it possible to use pipelining:
-
+```fsharp 
     let filterPostsBy = FilterPostsPart |> curry
 
     let sortPostsBy = SortOrderQueryPart |> curry
-
+```
 Before we can use the `FinalQueryPart` class, we have to bind the function creating connection to it:
-
+```fsharp 
     let createConnection () = new SqlConnection(connectionString)
     
     let buildQuery ctx = 
         FinalQueryPart(ctx, createConnection, None, defaultParamBuilder)
-
+```
 The last step is to specify SQL template:
-
+```fsharp 
     let selectPosts (next: QueryPart): Post list = 
         next.Combine "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status
                       from post p
                       {{WHERE-CLAUSE}}
                       {{ORDER-BY-CLAUSE}}"
-
+```
 And then, we can compose parts:
-
+```fsharp 
     let findPosts (criteria: PostSearchCriteria list) (orders: PostSortOrder list) (ctx: DataContext) = 
         ctx 
         |> buildQuery
         |> filterPostsBy criteria
         |> sortPostsBy orders
         |> selectPosts
-
+```
 Or without sorting:
-
+```fsharp 
     let findPosts (criteria: PostSearchCriteria list) (ctx: DataContext) = 
         ctx 
         |> buildQuery
         |> filterPostsBy criteria
         |> selectPosts
-
+```
 The downside of composite queries is, that they are not generated during module initialization, but during their first use, and as such, they don't participate in usual SqlFun type safety mechanisms. Thus, each of them should have it's own tests defined.
