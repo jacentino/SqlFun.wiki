@@ -2,21 +2,22 @@ One of the coolest features of ADO.NET provider are table-valued parameters. The
 Define table type, and you can pass data table as parameter, if it reflects the table type structure.
 
 With SqlFun, you can use TVP-s even easier way, since you can use list of records, instead of a data table:
-
+```fsharp 
     let updateTags: int -> Tag list -> DataContext -> unit = 
         sql "delete from tag where postId = @id;
              insert into tag (postId, name) select postId, name from @tags"
-
+```
 Lists, that are parts of some record, can be used too:
-
+```fsharp 
     let updateTags: Post -> DataContext -> unit = 
         sql "delete from tag where postId = @id;
              insert into tag (postId, name) select postId, name from @tags"
-
+```
 To make this feature available, you have to define sql and storedproc functions from SqlFun.MsSql instead of SqlFun.Queries:
-
+```fsharp 
     let createConnection () = new SqlConnection(connectionString)
 
     let sql command = MsSql.sql createConnection None defaultParamBuilder command
 
     let storedproc procName = MsSql.sql createConnection None defaultParamBuilder command
+```
