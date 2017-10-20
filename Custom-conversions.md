@@ -1,6 +1,6 @@
 SqlFun allows to intercept parameter creation. That is the moment conversions are applied.  
 Firstly, the parameter builder function must be defined:
-
+```fsharp 
     let myParamBuilder (defaultPB: ParamBuilder) (prefix: string) (name: string) (expr: Expression) (names: string list) = 
         if expr.Type |> meetsSomeCriteria
         then
@@ -18,9 +18,9 @@ Firstly, the parameter builder function must be defined:
             ]
         else
             defaultPB prefix name expr names
-
+```
 Then, instead of defaultParamBuilder, the custom one should be used in configuration code:
-
+```fsharp 
     let createConnection () = new SqlConnection(connectionString)
 
     let sql commandText = sql createConnection myParamBuilder commandText
@@ -28,3 +28,4 @@ Then, instead of defaultParamBuilder, the custom one should be used in configura
     let storedproc name = storedproc createConnection myParamBuilder name
 
     let buildQuery ctx = FinalQueryPart(ctx, createConnection, myParamBuilder)
+```
