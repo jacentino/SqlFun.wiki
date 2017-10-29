@@ -39,7 +39,7 @@ Couple of functions can be grouped in a module:
         let getPosts: int -> DataContext -> Post list = ...
         let getComments: int -> DataContext -> Comment list = ...
 ```
-We don't need any cache. Assigning to variables is perfectly enough.
+We don't need any cache. Assigning generated functions to variables is perfectly enough.
 And, since all variables are evaluated and assigned during the first access to the module contents, we obtain some level of type safety almost for free (one unit test per module is needed).
 
 
