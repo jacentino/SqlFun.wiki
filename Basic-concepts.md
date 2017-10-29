@@ -30,8 +30,6 @@ It generates:
 * all needed type conversions
 * command execution
 
-But it doesn't cache generated function.
-
 A side-effect of code generation is a validation of sql commands and all necessary type checking (i.e. whether function parameter types match query parameter types and whether function and query results are compatible).
 
 Couple of functions can be grouped in a module:
