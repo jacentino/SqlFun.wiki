@@ -10,11 +10,11 @@ E.g. the query:
 ```
 could be implemented as a function of type:
 ```fsharp 
-    int -> IDbConnection-> Blog
+    val getBlog: int -> IDbConnection-> Blog
 ```
 Actually, instead of `IDbConnection`, SqlFun uses `DataContext` type, encapsulating connection and transaction:
 ```fsharp 
-    int -> DataContext -> Blog
+    val getBlog: int -> DataContext -> Blog
 ```
 SqlFun alows to generate such a function:
 ```fsharp 
@@ -30,6 +30,8 @@ It generates:
 * all needed type conversions
 * command execution
 
+We don't need any cache. Assigning generated functions to variables is perfectly enough.
+
 A side-effect of code generation is a validation of sql commands and all necessary type checking (i.e. whether function parameter types match query parameter types and whether function and query results are compatible).
 
 Couple of functions can be grouped in a module:
@@ -39,7 +41,7 @@ Couple of functions can be grouped in a module:
         let getPosts: int -> DataContext -> Post list = ...
         let getComments: int -> DataContext -> Comment list = ...
 ```
-We don't need any cache. Assigning generated functions to variables is perfectly enough.
+
 And, since all variables are evaluated and assigned during the first access to the module contents, we obtain some level of type safety almost for free (one unit test per module is needed).
 
 
