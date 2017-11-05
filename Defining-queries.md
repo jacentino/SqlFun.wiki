@@ -2,12 +2,12 @@
 
 SqlFun provides two functions responsible for defining queries:
 ```fsharp 
-    sql<'q> (commandText: string): 'q
+    val sql<'q> (commandText: string): 'q
 ```
 that generates a function of type `'q` executing query specified by the `commandText` parameter.
 The second function:
 ```fsharp 
-    storedproc<'q> (procedureName: string): `q
+    val storedproc<'q> (procedureName: string): `q
 ```
 that generates a function of type `'q` executing stored procedure specified by `procedureName` parameter.
 Typically, these functions are used to define variables of modules, responsible for data access:
