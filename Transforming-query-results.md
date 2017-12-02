@@ -31,7 +31,11 @@ The query function may be async. In this case, the transformation looks quite si
         |> curry 
 ```
 
-When following some simple naming conventions, more concise join version can be used:
+When following some simple naming conventions, i.e. 
+* the join key has `id`, `<Parent>Id` or '<Parent>_id` name in parent record, 
+* the join key has `<Parent>Id` or '<Parent>_id` in child record, 
+* exactly one proprty of <Child> list type exists in parent record,
+the more concise join version can be used:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post list Async = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
@@ -47,14 +51,25 @@ Sometimes more, than two results should be joined. In this case we can use a mec
              select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
              select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
         >> Results
-            .Transform(join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t })) 
+            .Transform(Join<Tag>.Left) 
             .Transform(join (fun p -> p.id) (fun c -> c.postId) (fun p c -> { p with comments = Tooling.buildTree c} ))
             .Combine
         |> curry 
 ```
-The `Results.Transform` builds an object containing function, that performs first join. The next call to `Transform` extends this function to transform next tuple result. The `Combine` method returns final result transformation function.
+The `Results.Transform` builds an object containing function, that performs first join. The next call to `Transform` extends this function to transform next tuple result. The function can be further extended to process even bigger tuples. The `Combine` method returns final result transformation function.
 
-
+Combination of transformations can be specified in more hapster way:
+```fsharp 
+    let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
+        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
+             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
+             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
+        >> Results()
+           >- Join<Tag>.Left 
+           >- (join (fun p -> p.id) (fun c -> c.postId) (fun p c -> { p with comments = Tooling.buildTree c} ))
+           |> Results.Combine
+        |> curry 
+```
 ## Group rows of one denormalized result by some columns
 
 The result, that is a product, can be represented as a list of tuples:
