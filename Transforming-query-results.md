@@ -52,7 +52,8 @@ Sometimes more, than two results should be joined. In this case we can use a mec
             .Combine
         |> curry 
 ```
-The `Results.Transform` function perform first join and passes its output to the second join. 
+The `Results.Transform` builds an object containing function, that performs first join. The next call to `Transform` extends this function to transform next tuple result. The `Combine` method returns final result transformation function.
+
 
 ## Group rows of one denormalized result by some columns
 
