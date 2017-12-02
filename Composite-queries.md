@@ -16,14 +16,14 @@ With SqlFun, it's easy to replace parameter-based ordering with dynamic SQL gene
 
 SqlFun provides a simple mechanism of composition, based on recursive function type definition. The composition blocks are query parts:
 ```fsharp 
-    type QueryPart = 
+    type IQueryPart = 
         abstract member Combine: string -> 't
 ```
 where the parameter is a query template and return value is a query function. The whole point is to define `Combine` method:
 ```fsharp 
-    type FilterByName(string name, next: QueryPart) =
+    type FilterByName(string name, next: IQueryPart) =
 
-        interface QueryPart with
+        interface IQueryPart with
             override this.Combine (template: string) : 't = 
                 let exp = template |> expandTemplate "WHERE-CLAUSE" "where " " and " "name like '%' + @name + '%'"
                 let f = this.Combine<string -> 't> exp
@@ -76,9 +76,9 @@ Composing with another query parts is fairly easy. Let's define query part for s
         | Author
         | Desc of PostSortOrder
 
-    type SortOrderQueryPart (orders: PostSortOrder list, next: QueryPart) =
+    type SortOrderQueryPart (orders: PostSortOrder list, next: IQueryPart) =
 
-        interface QueryPart with 
+        interface IQueryPart with 
             override this.Combine template: 't = 
                 let cols = orders |> Seq.map getOrderSql |> String.concat ", "
                 let exp = template |> expandOrderBy cols
