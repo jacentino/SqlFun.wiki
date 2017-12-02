@@ -40,7 +40,7 @@ When following some simple naming conventions, more concise join version can be 
         |> curry 
 ```
 
-Sometimes more, tahn two results should be joined. In this case we can use a mechanism, that combine joins:
+Sometimes more, than two results should be joined. In this case we can use a mechanism, that combine joins:
 ```fsharp 
     let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
