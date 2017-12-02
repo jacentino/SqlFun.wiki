@@ -30,18 +30,29 @@ The query function may be async. In this case, the transformation looks quite si
         >> mapAsync (join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t }))
         |> curry 
 ```
-Sometimes more, tahn two results should be joined. In this case we can use function that combine joins:
+
+When following some simple naming conventions, more concise join version can be used:
+```fsharp 
+    let getPostsWithTags: int -> DataContext -> Post list Async = 
+        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
+             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
+        >> mapAsync Join<Post>.Left
+        |> curry 
+```
+
+Sometimes more, tahn two results should be joined. In this case we can use a mechanism, that combine joins:
 ```fsharp 
     let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
              select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
              select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
-        >> combineJoins 
-            (join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t })) 
-            (join (fun p -> p.id) (fun c -> c.postId) (fun p c -> { p with comments = Tooling.buildTree c} ))
+        >> Results
+            .Transform(join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t })) 
+            .Transform(join (fun p -> p.id) (fun c -> c.postId) (fun p c -> { p with comments = Tooling.buildTree c} ))
+            .Combine
         |> curry 
 ```
-The `combineJoins` function perform first join and passes its output to the second join. There are also `combineJoins3` and `combineJoins4` functions.
+The `Results.Transform` function perform first join and passes its output to the second join. 
 
 ## Group rows of one denormalized result by some columns
 
@@ -51,17 +62,17 @@ The result, that is a product, can be represented as a list of tuples:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> (Post * Tag) list = 
         sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
-                   t.postId as item_postId, t.name as item_name
-            from post p left join tag t on t.postId = p.id
-            where p.id = @id" 
+                    t.postId as item_postId, t.name as item_name
+             from post p left join tag t on t.postId = p.id
+             where p.id = @id" 
 ```
 It can be transformed using grouping by first item of a tuple:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post list = 
         sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
-                   t.postId as item_postId, t.name as item_name
-            from post p left join tag t on t.postId = p.id
-            where p.id = @id" 
+                    t.postId as item_postId, t.name as item_name
+             from post p left join tag t on t.postId = p.id
+             where p.id = @id" 
         >> group (fun p t -> { p with tags = aliasedAsItem t })       
         |> curry
 ```
@@ -81,6 +92,20 @@ When reading one object and some detail data, no joining or grouping is needed. 
         >> (fun b p -> { b with posts = p })
         |> curry
 ```
+As with join, there is a more concise way:
+```fsharp 
+    let getBlogWithPosts: int -> DataContext -> Blog = 
+        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+             from Blog 
+             where id = @id;
+             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+             from post 
+             where blogId = @id"
+        >> Update<Post>.Left
+        |> curry
+```
+
+
 ## Transforming stored procedure result tuples
 
 There are two functions transforming tuples, returned from stored procedures:
@@ -92,7 +117,7 @@ that ignores return code and output parameters, and returns query results with p
     outParamsOnly (_: int, outParams, ())
 ```
 that ignores return code and results, and returns output parameters.
-They can be used called the same way, as other transformations:
+They can be called the same way, as other transformations:
 ```fsharp 
     let findPosts: (PostSearchCriteria * SignatureSearchCriteria) -> DataContext -> Post list =
         storedproc "FindPosts"
