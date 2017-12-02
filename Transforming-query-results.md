@@ -32,9 +32,10 @@ The query function may be async. In this case, the transformation looks quite si
 ```
 
 When following some simple naming conventions, i.e. 
-* the join key has `id`, `<Parent>Id` or '<Parent>_id` name in parent record, 
-* the join key has `<Parent>Id` or '<Parent>_id` in child record, 
-* exactly one proprty of <Child> list type exists in parent record,
+* the join key has `Id`, `<Parent>Id` or '<Parent>_id` name in parent record (case insensitive), 
+* the join key has `<Parent>Id` or `<Parent>_id` in child record (case insensitive), 
+* exactly one proprty of `<Child>` list type exists in parent record,
+
 the more concise join version can be used:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post list Async = 
@@ -108,7 +109,7 @@ When reading one object and some detail data, no joining or grouping is needed. 
         >> (fun b p -> { b with posts = p })
         |> curry
 ```
-As with join, there is a more concise way:
+As with join, when exactly one property of `<Child> list` exists, more concise way can be used:
 ```fsharp 
     let getBlogWithPosts: int -> DataContext -> Blog = 
         sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
