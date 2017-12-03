@@ -53,7 +53,7 @@ Sometimes more, than two results should be joined. In this case we can use a mec
              select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
         >> Results
             .Transform(Join<Tag>.Left) 
-            .Transform(join (fun p -> p.id) (fun c -> c.postId) (fun p c -> { p with comments = Tooling.buildTree c} ))
+            .Transform(Join<Comment>.Left)
             .Combine
         |> curry 
 ```
@@ -67,7 +67,7 @@ Combination of transformations can be specified in more hipster way:
              select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
         >> Results()
            >- Join<Tag>.Left 
-           >- (join (fun p -> p.id) (fun c -> c.postId) (fun p c -> { p with comments = Tooling.buildTree c} ))
+           >- Join<Comment>.Left
            |> Results.Combine
         |> curry 
 ```
