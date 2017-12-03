@@ -59,7 +59,7 @@ Sometimes more, than two results should be joined. In this case we can use a mec
 ```
 The `Results.Transform` builds an object containing function, that performs first join. The next call to `Transform` extends this function to transform next tuple result. The function can be further extended to process even bigger tuples. The `Combine` method returns final result transformation function.
 
-Combination of transformations can be specified in more hapster way:
+Combination of transformations can be specified in more hipster way:
 ```fsharp 
     let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
@@ -94,7 +94,16 @@ It can be transformed using grouping by first item of a tuple:
         |> curry
 ```
 In the example above, there are two 'name' columns. To make it possible to use aliasing, we use `aliasedAsItem` function, that allows to use item_{column name} aliases for detail data. There are also `group3` and `group4` functions.
-
+There is, of course, convention-based approach, that works when no tranformation of child list is needed and only one child list collection appears in a parent record:
+```fsharp 
+    let getPostsWithTags: int -> DataContext -> Post list = 
+        sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
+                    t.postId, t.name as tagName
+             from post p left join tag t on t.postId = p.id
+             where p.id = @id" 
+        >> Group<Tag>.Left     
+        |> curry
+```
 ## Consolidate many results to one root object
 
 When reading one object and some detail data, no joining or grouping is needed. In this case, we can use ordinary function:
