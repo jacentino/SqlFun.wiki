@@ -33,7 +33,8 @@ by passing to next query part modified command template and modified function ty
 The last query part in a chain should be an object of the `FinalQueryPart`, that generates needed function and **caches** it.  
 The `expandTemplate placeholder clause separator value` function, used in the example above, allows to incrementally replace `{{placeholder}}` pattern in template with a value, adding a specified clause and separators when needed.
 
-At first sight, it's to much boilerplate. But this technique is not about ad-hoc querying, it's about building query DSL-s. If we apply it to five parameters, using list of discriminated unions, it starts to make much more sense:
+At first sight, it's to much boilerplate. But this technique is not about ad-hoc querying, it's about building query DSL-s, that need more effort. 
+If we apply it to five parameters, using list of discriminated unions, it starts to make much more sense:
 ```fsharp 
     type PostCriteria =
         | TitleContains of string
@@ -122,4 +123,4 @@ Or without sorting:
         |> filterPostsBy criteria
         |> selectPosts
 ```
-The downside of composite queries is, that they are not generated during module initialization, but during their first use, and as such, they don't participate in usual SqlFun type safety mechanisms. Thus, each of them should have it's own tests defined.
+The downside of composite queries is, that they are not generated during module initialization, but during their first use, and as such, they don't participate in usual SqlFun type safety mechanisms. Thus, each of them should have it's own tests defined. I recommend to use [FsCheck](https://fscheck.github.io/FsCheck/) for comprehensive query DSL testing.
