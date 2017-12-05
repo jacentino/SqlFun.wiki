@@ -45,32 +45,7 @@ the more concise join version can be used:
         |> curry 
 ```
 
-Sometimes more, than two results should be joined. In this case we can use a mechanism, that combine joins:
-```fsharp 
-    let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
-             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
-             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
-        >> Results
-            .Transform(Join<Tag>.Left) 
-            .Transform(Join<Comment>.Left)
-            .Combine
-        |> curry 
-```
-The `Results.Transform` builds an object containing function, that performs first join. The next call to `Transform` extends this function to transform next tuple result. The function can be further extended to process even bigger tuples. The `Combine` method returns final result transformation function.
 
-Combination of transformations can be specified in more hipster way:
-```fsharp 
-    let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
-             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
-             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
-        >> Results()
-           >- Join<Tag>.Left 
-           >- Join<Comment>.Left
-           |> Results.Combine
-        |> curry 
-```
 ## Group rows of one denormalized result by some columns
 
 The result, that is a product, can be represented as a list of tuples:
@@ -130,7 +105,34 @@ As with join, when exactly one property of `<Child> list` exists, more concise w
         >> Update<Post>.Left
         |> curry
 ```
+## Combining many transformations
 
+Sometimes more, than two results should be joined. In this case we can use a mechanism, that combine joins:
+```fsharp 
+    let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
+        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
+             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
+             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
+        >> Results
+            .Transform(Join<Tag>.Left) 
+            .Transform(Join<Comment>.Left)
+            .Combine
+        |> curry 
+```
+The `Results.Transform` builds an object containing function, that performs first join. The next call to `Transform` extends this function to transform next tuple result. The function can be further extended to process even bigger tuples. The `Combine` method returns final result transformation function.
+
+Combination of transformations can be specified in more hipster way:
+```fsharp 
+    let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
+        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
+             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
+             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
+        >> Results()
+           >- Join<Tag>.Left 
+           >- Join<Comment>.Left
+           |> Results.Combine
+        |> curry 
+```
 
 ## Transforming stored procedure result tuples
 
