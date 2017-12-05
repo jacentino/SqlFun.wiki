@@ -133,7 +133,7 @@ Combination of transformations can be specified in more hipster way:
            |> Results.Combine
         |> curry 
 ```
-It's possible to mix joins, groups and updates in one result transformation.
+It's also possible to mix joins, groups and updates in one result transformation.
 
 ## Transforming stored procedure result tuples
 
