@@ -62,10 +62,10 @@ If we apply it to five parameters, using list of discriminated unions, it starts
             | (AuthorIs author) :: others ->
                 let intermediate = filterPosts others next
                 transformWithValue (expandWhere "author = @author") author intermediate
-            | CreatedAfter date -> 
+            | (CreatedAfter date) :: others -> 
                 let intermediate = filterPosts others next
                 transformWithValue (expandWhere "createdAt >= @date") date intermediate
-            | CreatedBefore date -> 
+            | (CreatedBefore date) :: others -> 
                 let intermediate = filterPosts others next
                 transformWithValue (expandWhere "createdAt <= @date") date intermediate
             | [] ->
@@ -73,11 +73,16 @@ If we apply it to five parameters, using list of discriminated unions, it starts
 ```
 Composing with another query parts is fairly easy. Let's define query part for sorting posts
 ```fsharp 
-    type PostSortOrder = 
+    type SortDirection = 
+        | Asc
+        | Desc
+
+    type SortColumn = 
         | Title
         | CreationDate
         | Author
-        | Desc of PostSortOrder
+
+    type PostSortOrder = SortColumn * SortDirection
 
     let getOrderSql (col, dir) = 
         let name = match col with
