@@ -33,6 +33,11 @@ by passing to next query part modified command template and modified function ty
 The last query part in a chain should be an object of the `FinalQueryPart`, that generates needed function and **caches** it.  
 The `expandTemplate placeholder clause separator value` function, used in the example above, allows to incrementally replace `{{placeholder}}` pattern in template with a value, adding a specified clause and separators when needed.
 
+Although it's possible to implement each query part by implementing the interface, SqlFun offers some built-in, generic parts:
+* `TransformWithValueQueryPart<'t>(expand, value) allows to specify transformations that add single parameters,
+* `TransformWithValueListQueryPart<'t>(expand, valueList) allows to specify transformations that adds many parameters basing on lists of values
+* `TransformWithTextQueryPart` allows to specify transformations that expand query template without dding any parameters
+
 At first sight, it's to much boilerplate. But this technique is not about ad-hoc querying, it's about building query DSL-s, that need more effort. 
 If we apply it to five parameters, using list of discriminated unions, it starts to make much more sense:
 ```fsharp 
