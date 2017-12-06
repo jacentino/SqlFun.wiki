@@ -39,6 +39,7 @@ Although it's possible to implement each query part by implementing the interfac
 * `TransformWithTextQueryPart` allows to specify transformations that expand query template without adding any parameters
 
 where `expand` is a query template expansion function of type `string -> string`.
+Additionally there are functions `transformWithValue`, `transformWithValueList` and `transformWithText`, that build sunsequent query parts, wrapped in AsyncDbAction.
 
 At first sight, it's a lot of boilerplate. But this technique is not about ad-hoc querying, it's about building query DSL-s, that need more effort. 
 If we apply it to five parameters, using list of discriminated unions, it starts to make much more sense:
@@ -116,7 +117,7 @@ And then, we can compose parts:
 ```fsharp 
     let findPosts (criteria: PostSearchCriteria list) (orders: PostSortOrder list) = 
         buildQuery
-        |> filterPostsBy criteria
+        |> filterPosts criteria
         |> sortPostsBy orders
         |> selectPosts
 ```
@@ -124,7 +125,9 @@ Or without sorting:
 ```fsharp 
     let findPosts (criteria: PostSearchCriteria list) = 
         buildQuery
-        |> filterPostsBy criteria
+        |> filterPosts criteria
         |> selectPosts
 ```
+Query parts and it's creation functions allow for many approaches to define query DSL. One can build a DSL as a set of small functions, tah can be composed with `|>` operator, another one can define one big function, that consumes list of discriminated union values (like in example above), yet another one can define simple record wih optional values.
+
 The downside of composite queries is, that they are not generated during module initialization, but during their first use, and as such, they don't participate in usual SqlFun type safety mechanisms. Thus, each of them should have it's own tests defined. I recommend to use [FsCheck](https://fscheck.github.io/FsCheck/) for comprehensive query DSL testing.
