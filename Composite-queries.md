@@ -37,6 +37,7 @@ Although it's possible to implement each query part by implementing the interfac
 * `TransformWithValueQueryPart<'t>(expand, value)` allows to specify transformations that add single parameters,
 * `TransformWithValueListQueryPart<'t>(expand, valueList)` allows to specify transformations that add multiple parameters basing on lists of values
 * `TransformWithTextQueryPart` allows to specify transformations that expand query template without dding any parameters
+
 where `expand` is a query template expansion function of type `string -> string`.
 
 At first sight, it's a lot of boilerplate. But this technique is not about ad-hoc querying, it's about building query DSL-s, that need more effort. 
