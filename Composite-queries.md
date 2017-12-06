@@ -36,7 +36,7 @@ The `expandTemplate placeholder clause separator value` function, used in the ex
 Although it's possible to implement each query part by implementing the interface, SqlFun offers some built-in, generic parts:
 * `TransformWithValueQueryPart<'t>(expand, value)` allows to specify transformations that add single parameters,
 * `TransformWithValueListQueryPart<'t>(expand, valueList)` allows to specify transformations that add multiple parameters basing on lists of values
-* `TransformWithTextQueryPart` allows to specify transformations that expand query template without dding any parameters
+* `TransformWithTextQueryPart` allows to specify transformations that expand query template without adding any parameters
 
 where `expand` is a query template expansion function of type `string -> string`.
 
@@ -50,31 +50,25 @@ If we apply it to five parameters, using list of discriminated unions, it starts
         | CreatedAfter of DateTime
         | CreatedBefore of DateTime
 
-    type FilterPostsPart(criteria: PostCriteria list, next: QueryPart) =
-        inherit ListQueryPart<PostCriteria>(criteria, next) 
-
-        override this.CombineItem template item remainingItems: 't = 
-            match item with
-            | TitleContains title ->
-                let exp = template |> expandWhere "title like '%' + @title + '%'"
-                let f = this.CombineList<string -> 't> exp remainingItems
-                f title
-            | ContentContains content ->
-                let exp = template |> expandWhere "content like '%' + @content + '%'"
-                let f = this.CombineList<string -> 't> exp remainingItems
-                f content
-            | AuthorIs author ->
-                let exp = template |> expandWhere "author = @author"
-                let f = this.CombineList<string -> 't> exp remainingItems
-                f author
+    let rec filterPosts(criteria: PostCriteria list) (next: AsyncDbAction<IQueryPart>) =
+            match criteria with
+            | (TitleContains title) :: others ->
+                let intermediate = filterPosts others next
+                transformWithValue (expandWhere "title like '%' + @title + '%'") title intermediate
+            | (ContentContains content) :: others ->
+                let intermediate = filterPosts others next
+                transformWithValue (expandWhere "content like '%' + @content + '%'") content intermediate
+            | (AuthorIs author) :: others ->
+                let intermediate = filterPosts others next
+                transformWithValue (expandWhere "author = @author") author intermediate
             | CreatedAfter date -> 
-                let exp = template |> expandWhere "createdAt >= @date"
-                let f = this.CombineList<DateTime -> 't> exp remainingItems
-                f date
+                let intermediate = filterPosts others next
+                transformWithValue (expandWhere "createdAt >= @date") date intermediate
             | CreatedBefore date -> 
-                let exp = template |> expandWhere "createdAt <= @date"
-                let f = this.CombineList<DateTime -> 't> exp remainingItems
-                f date
+                let intermediate = filterPosts others next
+                transformWithValue (expandWhere "createdAt <= @date") date intermediate
+            | [] ->
+                next
 ```
 Composing with another query parts is fairly easy. Let's define query part for sorting posts
 ```fsharp 
@@ -84,49 +78,52 @@ Composing with another query parts is fairly easy. Let's define query part for s
         | Author
         | Desc of PostSortOrder
 
-    type SortOrderQueryPart (orders: PostSortOrder list, next: IQueryPart) =
+    let getOrderSql (col, dir) = 
+        let name = match col with
+                    | Title -> "title"
+                    | CreationDate -> "createdAt"
+                    | Author -> "author"
+        match dir with
+        | Asc -> name
+        | Desc -> name + " desc"
 
-        interface IQueryPart with 
-            override this.Combine template: 't = 
-                let cols = orders |> Seq.map getOrderSql |> String.concat ", "
-                let exp = template |> expandOrderBy cols
-                next.Combine exp
-```
-Since class constructors can not be curried, we must define functions to make it possible to use pipelining:
-```fsharp 
-    let filterPostsBy = FilterPostsPart |> curry
+    let sortPostsBy orders next = 
+        if not (List.isEmpty orders)
+        then
+            let cols = orders |> Seq.map getOrderSql |> String.concat ", "
+            transformWithText (expandOrderBy cols) next
+        else 
+            next
 
-    let sortPostsBy = SortOrderQueryPart |> curry
 ```
 Before we can use the `FinalQueryPart` class, we have to bind the function creating connection to it:
 ```fsharp 
     let createConnection () = new SqlConnection(connectionString)
     
-    let buildQuery ctx = 
+    let buildQuery ctx = async {
         FinalQueryPart(ctx, createConnection, None, defaultParamBuilder)
+    }
 ```
 The last step is to specify SQL template:
 ```fsharp 
     let selectPosts (next: QueryPart): Post list = 
-        next.Combine "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status
-                      from post p
-                      {{WHERE-CLAUSE}}
-                      {{ORDER-BY-CLAUSE}}"
+        next |> withTemplate "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status
+                              from post p
+                              {{WHERE-CLAUSE}}
+                              {{ORDER-BY-CLAUSE}}"
 ```
 And then, we can compose parts:
 ```fsharp 
-    let findPosts (criteria: PostSearchCriteria list) (orders: PostSortOrder list) (ctx: DataContext) = 
-        ctx 
-        |> buildQuery
+    let findPosts (criteria: PostSearchCriteria list) (orders: PostSortOrder list) = 
+        buildQuery
         |> filterPostsBy criteria
         |> sortPostsBy orders
         |> selectPosts
 ```
 Or without sorting:
 ```fsharp 
-    let findPosts (criteria: PostSearchCriteria list) (ctx: DataContext) = 
-        ctx 
-        |> buildQuery
+    let findPosts (criteria: PostSearchCriteria list) = 
+        buildQuery
         |> filterPostsBy criteria
         |> selectPosts
 ```
