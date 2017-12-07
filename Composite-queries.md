@@ -133,6 +133,6 @@ Or without sorting:
         |> filterPosts criteria
         |> selectPosts
 ```
-Query parts and it's creation functions allow for many approaches to define query DSL. One can build a DSL as a set of small functions, tah can be composed with `|>` operator, another one can define one big function, that consumes list of discriminated union values (like in example above), yet another one can define simple record wih optional values.
+Query parts and it's creation functions allow for many approaches to define query DSL. One can build a DSL as a set of small functions, that can be composed with `|>` operator, another one can define one big function, that consumes list of discriminated union values (like in example above), yet another can define simple record with optional values instead of discriminated union.
 
 The downside of composite queries is, that they are not generated during module initialization, but during their first use, and as such, they don't participate in usual SqlFun type safety mechanisms. Thus, each of them should have it's own tests defined. I recommend to use [FsCheck](https://fscheck.github.io/FsCheck/) for comprehensive query DSL testing.
