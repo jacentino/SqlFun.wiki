@@ -1,6 +1,9 @@
 The query result is always tabular. Even though ADO.NET allows to execute many SQL commands at once, their in-memory representation form much more complex, hierarchical structures. 
 
-Fortunately, queries are functions and as such, they can be composed with `>>` and `|>` operators. 
+Fortunately, queries are functions and as such, they can be composed with other functions using `>>` and `|>` operators.
+Thus, result transformations are functions too:
+* one group is explicit but rather verbose
+* another group, based on conventions, uses reflection and code generation to access key fields, etc...
 
 Most transformations fall into four categories.
 
