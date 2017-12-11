@@ -54,4 +54,4 @@ The example above uses custom generator, since FsCheck produces nulls by default
         CreatedBefore: DateTime option
     }
 ```
-It's good for application logic as well, you can, for example define criteria on the client and pass them through the network without any intermediate structures.
+It's good for application logic as well. You can, for example define criteria on the client and pass them through the network without any intermediate structures.
