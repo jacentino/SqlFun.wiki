@@ -44,7 +44,7 @@ the more concise join version can be used:
     let getPostsWithTags: int -> DataContext -> Post list Async = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
              select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
-        >> mapAsync Join<Post>.Left
+        >> mapAsync Join<Tag>.Left
         |> curry 
 ```
 
