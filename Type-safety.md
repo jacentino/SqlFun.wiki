@@ -20,7 +20,7 @@ The downside is, that NULL checks can not be performed this way.
 ## Composite queries
 
 Unfortunately, composite queries are not checked during module initialization, since they must be defined as functions, not variables. Each of them should have its own test, sometimes even more, than one. My recommendation is to use [FsCheck](https://fscheck.github.io/FsCheck/) for testing them:
-```
+```fsharp
     type Arbs = 
         static member strings() =
             Arb.filter ((<>) null) <| Arb.Default.String()
@@ -42,7 +42,7 @@ Unfortunately, composite queries are not checked during module initialization, s
         Check.One(cfg, property)
 ```
 The example above uses custom generator, since FsCheck produces nulls by default. When testing with FsCheck, the best way to define criteria is record with optional fields:
-```
+```fsharp
     type PostCriteria = {
         TitleContains: string option
         ContentContains: string option
