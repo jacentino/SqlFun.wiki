@@ -14,7 +14,7 @@ Of course, the criteria changeability can be achieved with some smart combinatio
 The ugly truth is, that whenever a `@param is null` or `order by case` is used, **the query optimizer abandons use of indexes** (at least when we use MS SQL).  
 With SqlFun, it's easy to replace parameter-based ordering with dynamic SQL generation, since the command is an ordinary string, but managing changeable `where` clause is harder, because the query function must be provided with variable parameter list.
 
-SqlFun provides a simple mechanism of composition, based on recursive function type definition. The composition blocks are query parts:
+SqlFun provides a simple mechanism of composition, based on recursive function type definition. The composition blocks are classes implementing following interface:
 ```fsharp 
     type IQueryPart = 
         abstract member Combine: string -> 't
