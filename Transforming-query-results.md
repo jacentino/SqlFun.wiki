@@ -15,7 +15,8 @@ Function, returning two results, must return tuple:
         sql "select id, blogId, name, title, content, author, 
                     createdAt, modifiedAt, modifiedBy, status 
              from post 
-             where blogId = @id;             
+             where blogId = @id;   
+          
              select t.postId, t.name 
              from tag t join post p on t.postId = p.id 
              where p.blogId = @id"
@@ -27,9 +28,11 @@ The result can be transformed with the `join` function:
                     createdAt, modifiedAt, modifiedBy, status 
         from post 
         where blogId = @id;      
+
         select t.postId, t.name 
         from tag t join post p on t.postId = p.id 
         where p.blogId = @id"
+
         >> join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t })
         |> curry  
 ```
@@ -38,8 +41,15 @@ One drawback of the usage of `>>` operator is, that it accepts one-arg functions
 The query function may be async. In this case, the transformation looks quite similar:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post list Async = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
-             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
+        sql "select id, blogId, name, title, content, author, 
+                    createdAt, modifiedAt, modifiedBy, status 
+             from post 
+             where blogId = @id;
+
+             select t.postId, t.name 
+             from tag t join post p on t.postId = p.id 
+             where p.blogId = @id"
+
         >> mapAsync (join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t }))
         |> curry 
 ```
@@ -52,21 +62,27 @@ When following some simple naming conventions, i.e.
 the more concise join version can be used:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post list Async = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
-             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
+        sql "select id, blogId, name, title, content, author, 
+                    createdAt, modifiedAt, modifiedBy, status 
+             from post 
+             where blogId = @id;
+
+             select t.postId, t.name 
+             from tag t join post p on t.postId = p.id 
+             where p.blogId = @id"
+
         >> mapAsync join<_, Tag>
         |> curry 
 ```
-
 
 ## Group rows of one denormalized result by some columns
 
 The result, that is a product, can be represented as a list of tuples:
 
-
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> (Post * Tag) list = 
-        sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
+        sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, 
+                    p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
                     t.postId as item_postId, t.name as item_name
              from post p left join tag t on t.postId = p.id
              where p.id = @id" 
@@ -74,7 +90,8 @@ The result, that is a product, can be represented as a list of tuples:
 It can be transformed using grouping by first item of a tuple:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post list = 
-        sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
+        sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, 
+                    p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
                     t.postId as item_postId, t.name as item_name
              from post p left join tag t on t.postId = p.id
              where p.id = @id" 
@@ -85,7 +102,8 @@ In the example above, there are two 'name' columns. To make it possible to use a
 There is, of course, convention-based approach, that works when no tranformation of child list is needed and only one child list collection appears in a parent record:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post list = 
-        sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
+        sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, 
+                    p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
                     t.postId, t.name as tagName
              from post p left join tag t on t.postId = p.id
              where p.id = @id" 
@@ -97,24 +115,32 @@ There is, of course, convention-based approach, that works when no tranformation
 When reading one object and some detail data, no joining or grouping is needed. In this case, we can use ordinary function:
 ```fsharp 
     let getBlogWithPosts: int -> DataContext -> Blog = 
-        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+        sql "select id, name, title, description, owner, 
+                    createdAt, modifiedAt, modifiedBy 
              from Blog 
              where id = @id;
-             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+
+             select id, blogId, name, title, content, author, 
+                    createdAt, modifiedAt, modifiedBy, status 
              from post 
              where blogId = @id"
+
         >> (fun b p -> { b with posts = p })
         |> curry
 ```
 As with join, when exactly one property of `<Child> list` exists, more concise way can be used:
 ```fsharp 
     let getBlogWithPosts: int -> DataContext -> Blog = 
-        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+        sql "select id, name, title, description, owner, 
+                    createdAt, modifiedAt, modifiedBy 
              from Blog 
              where id = @id;
-             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+
+             select id, blogId, name, title, content, author, 
+                    createdAt, modifiedAt, modifiedBy, status 
              from post 
              where blogId = @id"
+
         >> update<_, Post>
         |> curry
 ```
@@ -123,9 +149,19 @@ As with join, when exactly one property of `<Child> list` exists, more concise w
 Sometimes more, than two results should be joined. In this case we can use a mechanism, that combine joins:
 ```fsharp 
     let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
-             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
-             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
+        sql "select id, blogId, name, title, content, author, 
+                    createdAt, modifiedAt, modifiedBy, status 
+             from post 
+             where blogId = @id;
+
+             select t.postId, t.name 
+             from tag t join post p on t.postId = p.id 
+             where p.blogId = @id;
+
+             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
+             from comment c join post p on c.postId = p.id 
+             where p.blogId = @id"
+
         >> (join<_, Tag> >-> join<_, Comment>)
         |> curry 
 ```
@@ -143,10 +179,24 @@ It allows to define deep hierarchies.
 In the example below the `>>-` operator is used to build nested hierarchy of posts with tags and comments, then add them to a blog:
 ```fsharp
     let getBlogWithPostsWithTagsAndComments: int -> DataContext -> Blog Async = 
-        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy from Blog where id = @id
-             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
-             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
-             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
+        sql "select id, name, title, description, owner, 
+                    createdAt, modifiedAt, modifiedBy 
+             from Blog 
+             where id = @id
+             
+             select id, blogId, name, title, content, author, 
+                    createdAt, modifiedAt, modifiedBy, status 
+             from post 
+             where blogId = @id;
+
+             select t.postId, t.name 
+             from tag t join post p on t.postId = p.id 
+             where p.blogId = @id;
+
+             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
+             from comment c join post p on c.postId = p.id 
+             where p.blogId = @id"
+
         >> mapAsync (update<_, Post> >>- (join<_, Tag> >-> join<_, Comment>))
         |> curry
 ```
