@@ -81,7 +81,7 @@ There is, of course, convention-based approach, that works when no tranformation
              where p.id = @id" 
         >> group<_, Tag>    
         |> curry
-``
+```
 ## Consolidate many results to one root object
 
 When reading one object and some detail data, no joining or grouping is needed. In this case, we can use ordinary function:
