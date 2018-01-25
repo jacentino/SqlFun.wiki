@@ -44,7 +44,7 @@ the more concise join version can be used:
     let getPostsWithTags: int -> DataContext -> Post list Async = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
              select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
-        >> mapAsync Join<Tag>.Left
+        >> mapAsync join<_, Tag>
         |> curry 
 ```
 
@@ -79,9 +79,9 @@ There is, of course, convention-based approach, that works when no tranformation
                     t.postId, t.name as tagName
              from post p left join tag t on t.postId = p.id
              where p.id = @id" 
-        >> Group<Tag>.Left     
+        >> group<_, Tag>    
         |> curry
-```
+``
 ## Consolidate many results to one root object
 
 When reading one object and some detail data, no joining or grouping is needed. In this case, we can use ordinary function:
@@ -105,7 +105,7 @@ As with join, when exactly one property of `<Child> list` exists, more concise w
              select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
              from post 
              where blogId = @id"
-        >> Update<Post>.Left
+        >> update<_, Post>
         |> curry
 ```
 ## Combining many transformations
@@ -116,26 +116,14 @@ Sometimes more, than two results should be joined. In this case we can use a mec
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
              select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
              select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
-        >> Results
-            .Transform(Join<Tag>.Left) 
-            .Transform(Join<Comment>.Left)
-            .Combine
+        >> (join<_, Tag> >-> join<_, Comment>)
         |> curry 
 ```
-The `Results.Transform` builds an object containing function, that performs first join. The next call to `Transform` extends this function to transform next tuple result. The function can be further extended to process even bigger tuples. The `Combine` method returns final result transformation function.
+The `>->` operator combines two functions by passing result of the first one as a first argument of the second one:
+```
+    let (>->) (f: 't1 -> 'r1) (g: 'r1 * 't2 -> 'r2) = fun (t1, t2) -> g(f t1, t2)
+```
 
-Combination of transformations can be specified in more hipster way:
-```fsharp 
-    let getPostsWithTagsAndComments: int -> DataContext -> Post list = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
-             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
-             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
-        >> Results()
-           >- Join<Tag>.Left 
-           >- Join<Comment>.Left
-           |> Results.Combine
-        |> curry 
-```
 It's also possible to mix joins, groups and updates in one result transformation.
 
 ## Transforming stored procedure result tuples
