@@ -121,8 +121,15 @@ Sometimes more, than two results should be joined. In this case we can use a mec
 ```
 The `>->` operator combines two functions by passing result of the first one as a first argument of the second one:
 ```
-    let (>->) (f: 't1 -> 'r1) (g: 'r1 * 't2 -> 'r2) = fun (t1, t2) -> g(f t1, t2)
+    let (>->) f g = fun (t1, t2) -> g(f t1, t2)
 ```
+It allows to build a chain of function, that transform result of the same type.
+
+There is also another operator: `>>-`, that passes result of the second function as a second argument of the first function:
+```
+    let (>>-) f g = fun (t1, t2) -> f(t1, g(t2))
+```
+It allows to define deeper hierarchies.
 
 It's also possible to mix joins, groups and updates in one result transformation.
 
