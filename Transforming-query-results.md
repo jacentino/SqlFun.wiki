@@ -171,7 +171,7 @@ The `>->` operator combines two functions by passing result of the first one as 
 ```fsharp
     let (>->) f g = fun (t1, t2) -> g(f t1, t2)
 ```
-It allows to build a chain of functions, that transform result of the same type.
+It allows to build a chain of functions, that subsequently transform result of the same type.
 
 There is also another operator: `>>-`, that passes result of the second function as a second argument of the first function:
 ```fsharp
