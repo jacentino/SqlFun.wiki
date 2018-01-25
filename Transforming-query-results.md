@@ -123,13 +123,13 @@ The `>->` operator combines two functions by passing result of the first one as 
 ```
     let (>->) f g = fun (t1, t2) -> g(f t1, t2)
 ```
-It allows to build a chain of function, that transform result of the same type.
+It allows to build a chain of functions, that transform result of the same type.
 
 There is also another operator: `>>-`, that passes result of the second function as a second argument of the first function:
 ```
     let (>>-) f g = fun (t1, t2) -> f(t1, g(t2))
 ```
-It allows to define deeper hierarchies.
+It allows to define deep hierarchies.
 
 It's also possible to mix joins, groups and updates in one result transformation.
 
