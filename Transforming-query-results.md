@@ -12,10 +12,10 @@ Most transformations fall into four categories.
 Function, returning two results, must return tuple:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post * Tag list = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+        sql "select id, blogId, name, title, content, author, 
+                    createdAt, modifiedAt, modifiedBy, status 
              from post 
-             where blogId = @id;
-             
+             where blogId = @id;             
              select t.postId, t.name 
              from tag t join post p on t.postId = p.id 
              where p.blogId = @id"
@@ -23,10 +23,10 @@ Function, returning two results, must return tuple:
 The result can be transformed with the `join` function:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post list = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+        sql "select id, blogId, name, title, content, author, 
+                    createdAt, modifiedAt, modifiedBy, status 
         from post 
-        where blogId = @id;
-        
+        where blogId = @id;      
         select t.postId, t.name 
         from tag t join post p on t.postId = p.id 
         where p.blogId = @id"
