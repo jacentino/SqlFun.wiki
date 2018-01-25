@@ -130,7 +130,16 @@ There is also another operator: `>>-`, that passes result of the second function
     let (>>-) f g = fun (t1, t2) -> f(t1, g(t2))
 ```
 It allows to define deep hierarchies.
-
+In the example below the `>>-` operator is used to build nested hierarchy of posts with tags and comments, then add them to a blog:
+```
+    let getBlogWithPostsWithTagsAndComments: int -> DataContext -> Blog Async = 
+        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy from Blog where id = @id
+             select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
+             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id;
+             select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
+        >> mapAsync (update<_, Post> >>- (join<_, Tag> >-> join<_, Comment>))
+        |> curry
+```
 It's also possible to mix joins, groups and updates in one result transformation.
 
 ## Transforming stored procedure result tuples
