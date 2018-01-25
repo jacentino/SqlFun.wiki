@@ -12,14 +12,24 @@ Most transformations fall into four categories.
 Function, returning two results, must return tuple:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post * Tag list = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
-             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
+        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+             from post 
+             where blogId = @id;
+             
+             select t.postId, t.name 
+             from tag t join post p on t.postId = p.id 
+             where p.blogId = @id"
 ```
 The result can be transformed with the `join` function:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post list = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
-             select t.postId, t.name from tag t join post p on t.postId = p.id where p.blogId = @id"
+        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+        from post 
+        where blogId = @id;
+        
+        select t.postId, t.name 
+        from tag t join post p on t.postId = p.id 
+        where p.blogId = @id"
         >> join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t })
         |> curry  
 ```
@@ -120,18 +130,18 @@ Sometimes more, than two results should be joined. In this case we can use a mec
         |> curry 
 ```
 The `>->` operator combines two functions by passing result of the first one as a first argument of the second one:
-```
+```fsharp
     let (>->) f g = fun (t1, t2) -> g(f t1, t2)
 ```
 It allows to build a chain of functions, that transform result of the same type.
 
 There is also another operator: `>>-`, that passes result of the second function as a second argument of the first function:
-```
+```fsharp
     let (>>-) f g = fun (t1, t2) -> f(t1, g(t2))
 ```
 It allows to define deep hierarchies.
 In the example below the `>>-` operator is used to build nested hierarchy of posts with tags and comments, then add them to a blog:
-```
+```fsharp
     let getBlogWithPostsWithTagsAndComments: int -> DataContext -> Blog Async = 
         sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy from Blog where id = @id
              select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
