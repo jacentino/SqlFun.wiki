@@ -50,7 +50,9 @@ The query function may be async. In this case, the transformation looks quite si
              from tag t join post p on t.postId = p.id 
              where p.blogId = @id"
 
-        >> mapAsync (join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t }))
+        >> mapAsync (join (fun p -> p.id) 
+                          (fun t -> t.postId) 
+                          (fun p t -> { p with tags = t }))
         |> curry 
 ```
 
@@ -215,14 +217,14 @@ that ignores return code and output parameters, and returns query results with p
 that ignores return code and results, and returns output parameters.
 They can be called the same way, as other transformations:
 ```fsharp 
-    let findPosts: (PostSearchCriteria * SignatureSearchCriteria) -> DataContext -> Post list =
+    let findPosts: (PostCriteria * SignatureCriteria) -> DataContext -> Post list =
         storedproc "FindPosts"
         >> resultOnly id 
         |> curry
 ```
 or in asynchronous mode:
 ```fsharp 
-    let findPosts: (PostSearchCriteria * SignatureSearchCriteria) -> DataContext -> Post list Async =
+    let findPosts: (PostCriteria * SignatureCriteria) -> DataContext -> Post list Async =
         storedproc "FindPosts"
         >> mapAsync (resultOnly id)
         |> curry
