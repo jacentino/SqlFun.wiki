@@ -7,22 +7,22 @@ Connections are used in two contexts - when query code is generated, and when qu
 In the first case the connection creation function is wired-up by defining some functions:
 ```fsharp 
     let sql commandText = 
-        Queries.sql createConnection None Queries.defaultParamBuilder Queries.defaultRowBuilder commandText
+        sql createConnection None defaultParamBuilder defaultRowBuilder commandText
 ```
 and, if explicit timeouts must be specified:
 ```fsharp 
     let sqlWithTimeout timeout commandText = 
-        Queries.sql createConnection (Some timeout) Queries.defaultParamBuilder Queries.defaultRowBuilder commandText
+        sql createConnection (Some timeout) defaultParamBuilder defaultRowBuilder commandText
 ```
 that generate code executing inline sql, and:
 ```fsharp 
     let storedproc name = 
-        Queries.storedproc createConnection None Queries.defaultParamBuilder Queries.defaultRowBuilder name
+        storedproc createConnection None defaultParamBuilder defaultRowBuilder name
 ```
 and 
 ```fsharp 
     let storedprocWithTimeout timeout name = 
-        Queries.storedproc createConnection (Some timeout) Queries.defaultParamBuilder Queries.defaultRowBuilder name
+        storedproc createConnection (Some timeout) defaultParamBuilder defaultRowBuilder name
 ```
 generating code for stored procedure execution.  
 Additionally, when composite queries are used:
