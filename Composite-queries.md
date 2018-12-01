@@ -16,8 +16,12 @@ With SqlFun, it's easy to replace parameter-based ordering with dynamic SQL gene
 
 SqlFun provides a simple mechanism of composition, based on recursive function type definition. The composition blocks are classes implementing following interface:
 ```fsharp 
-    type IQueryPart = 
-        abstract member Combine: string -> 't
+    type IQueryPart<'t> = 
+        abstract member Combine: 't-> 'q
+```
+and, since the string type is the most obvious template type:
+```
+    type IQueryPart = IQueryPart<string>
 ```
 where the parameter is a query template and return value is a query function. The whole point is to define `Combine` method:
 ```fsharp 
@@ -39,7 +43,7 @@ Although it's possible to implement each query part by implementing the interfac
 * `TransformWithTextQueryPart` allows to specify transformations that expand query template without adding any parameters
 
 where `expand` is a query template expansion function of type `string -> string`.
-Additionally there are functions `transformWithValue`, `transformWithValueList` and `transformWithText`, that build subsequent query parts, wrapped in AsyncDbAction.
+Additionally there are functions `transformWithValue`, `transformWithValueList` and `transformWithText`, that build subsequent query parts, wrapped in AsyncDb.
 
 At first sight, this technique needs a lot of boilerplate. But it is not about ad-hoc querying, it's about building query DSL-s, that need more effort. 
 If we apply it to five parameters, using list of discriminated unions, it starts to make much more sense:
@@ -51,7 +55,7 @@ If we apply it to five parameters, using list of discriminated unions, it starts
         | CreatedAfter of DateTime
         | CreatedBefore of DateTime
 
-    let rec filterPosts(criteria: PostCriteria list) (next: AsyncDbAction<IQueryPart>) =
+    let rec filterPosts(criteria: PostCriteria list) (next: AsyncDb<IQueryPart>) =
             match criteria with
             | (TitleContains title) :: others ->
                 let intermediate = filterPosts others next
