@@ -13,11 +13,11 @@ Lists, that are parts of some record, can be used too:
         sql "delete from tag where postId = @id;
              insert into tag (postId, name) select postId, name from @tags"
 ```
-To make this feature available, you have to define sql and storedproc functions from SqlFun.MsSql instead of SqlFun.Queries:
+To make this feature available, you have to define sql and storedproc functions using defaults from SqlFun.MsSql instead of SqlFun.Queries:
 ```fsharp 
     let createConnection () = new SqlConnection(connectionString)
 
-    let sql command = MsSql.sql createConnection None defaultParamBuilder command
+    let sql command = sql createConnection None MsSql.defaultParamBuilder defaultRowBuilder command
 
-    let storedproc procName = MsSql.sql createConnection None defaultParamBuilder command
+    let storedproc procName = storedproc createConnection None MsSql.defaultParamBuilder defaultRowBuilder command
 ```
