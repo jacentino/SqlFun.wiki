@@ -23,9 +23,9 @@ Then, instead of defaultParamBuilder, the custom one should be used in configura
 ```fsharp 
     let createConnection () = new SqlConnection(connectionString)
 
-    let sql commandText = sql createConnection myParamBuilder commandText
+    let sql commandText = sql createConnection None myParamBuilder defaultRowBuilder commandText
 
-    let storedproc name = storedproc createConnection myParamBuilder name
+    let storedproc name = storedproc createConnection None myParamBuilder defaultRowBuilder name
 
-    let buildQuery ctx = FinalQueryPart(ctx, createConnection, myParamBuilder)
+    let buildQuery ctx = FinalQueryPart(ctx, createConnection, myParamBuilder, defaultRowBuilder, string)
 ```
