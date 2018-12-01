@@ -20,7 +20,7 @@ SqlFun provides a simple mechanism of composition, based on recursive function t
         abstract member Combine: 't-> 'q
 ```
 and, since the string type is the most obvious template type:
-```
+```fsharp
     type IQueryPart = IQueryPart<string>
 ```
 where the parameter is a query template and return value is a query function. The whole point is to define `Combine` method:
