@@ -26,19 +26,13 @@ let storedprocWithTimeout timeout name =
 ```
 generating code for stored procedure execution.  
 
-The query execution configuration code depends on
+The query execution configuration code depends on query mode (i.e. whether they are synchornous or asynchronous).
 
-For query execution at least one of two functions must be defined:
+For synchronous execution the `run` function should be defined:
 ```fsharp 
 let run f = DbAction.run createConnection f
 ```
-for synchronous execution, and:
-```fsharp 
-let runAsync f = AsyncDb.run createConnection f
-```
-for asynchronous execution.
-
-Additionally, when composite queries are used:
+and, additionally, when composite queries are used:
 ```fsharp 
 let buildQuery ctx = 
     FinalQueryPart(
@@ -49,7 +43,7 @@ let buildQuery ctx =
         defaultRowBuilder, 
         cleanUpTemplate)
 ```
-and 
+or with timeout:
 ```fsharp 
 let buildQueryWithTimeout timeout ctx = 
     FinalQueryPart(
@@ -60,7 +54,11 @@ let buildQueryWithTimeout timeout ctx =
         defaultRowBuilder, 
         cleanUpTemplate)
 ```
-for synchronous queries, and:
+For asynchronous execution these function should be defined as follows:
+```fsharp 
+let run f = AsyncDb.run createConnection f
+```
+and 
 ```fsharp 
 let buildQuery ctx = async {
     return FinalQueryPart(
@@ -72,7 +70,7 @@ let buildQuery ctx = async {
               cleanUpTemplate)
 }
 ```
-and 
+or
 ```fsharp 
 let buildQueryWithTimeout timeout ctx = async {
     return FinalQueryPart(
@@ -84,7 +82,6 @@ let buildQueryWithTimeout timeout ctx = async {
               cleanUpTemplate)
 }
 ```
-for asynchronous ones.
 Of course, it's possible to create DataContext and utilize it within the `use` statement:
 ```fsharp 
 let createDataContext () = 
