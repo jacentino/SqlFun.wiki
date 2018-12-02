@@ -47,6 +47,31 @@ and
             defaultRowBuilder, 
             cleanUpTemplate)
 ```
+for synchronous queries, and:
+```fsharp 
+    let buildQuery ctx = async {
+        return FinalQueryPart(
+                  ctx, 
+                  createConnection, 
+                  None, 
+                  defaultParamBuilder, 
+                  defaultRowBuilder, 
+                  cleanUpTemplate)
+    }
+```
+and 
+```fsharp 
+    let buildQueryWithTimeout timeout ctx = async {
+        FinalQueryPart(
+            ctx, 
+            createConnection, 
+            Some timeout, 
+            defaultParamBuilder, 
+            defaultRowBuilder, 
+            cleanUpTemplate)
+    }
+```
+for asynchronous ones.
 In the second case another two functions must be defined:
 ```fsharp 
     let run f = DbAction.run createConnection f
