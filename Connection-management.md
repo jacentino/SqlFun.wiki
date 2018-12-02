@@ -62,13 +62,13 @@ for synchronous queries, and:
 and 
 ```fsharp 
     let buildQueryWithTimeout timeout ctx = async {
-        FinalQueryPart(
-            ctx, 
-            createConnection, 
-            Some timeout, 
-            defaultParamBuilder, 
-            defaultRowBuilder, 
-            cleanUpTemplate)
+        return FinalQueryPart(
+                  ctx, 
+                  createConnection, 
+                  Some timeout, 
+                  defaultParamBuilder, 
+                  defaultRowBuilder, 
+                  cleanUpTemplate)
     }
 ```
 for asynchronous ones.
