@@ -25,6 +25,7 @@ let storedprocWithTimeout timeout name =
     storedproc createConnection (Some timeout) defaultParamBuilder defaultRowBuilder name
 ```
 generating code for stored procedure execution.  
+
 Additionally, when composite queries are used:
 ```fsharp 
 let buildQuery ctx = 
@@ -73,7 +74,7 @@ let buildQueryWithTimeout timeout ctx = async {
 ```
 for asynchronous ones.
 
-For query execution two functions must be defined:
+For query execution at least one of two functions must be defined:
 ```fsharp 
 let run f = DbAction.run createConnection f
 ```
