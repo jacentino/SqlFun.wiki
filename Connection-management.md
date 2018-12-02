@@ -72,7 +72,8 @@ let buildQueryWithTimeout timeout ctx = async {
 }
 ```
 for asynchronous ones.
-In the second case another two functions must be defined:
+
+For query execution two functions must be defined:
 ```fsharp 
 let run f = DbAction.run createConnection f
 ```
