@@ -28,12 +28,24 @@ generating code for stored procedure execution.
 Additionally, when composite queries are used:
 ```fsharp 
     let buildQuery ctx = 
-        FinalQueryPart(ctx, createConnection, None, defaultParamBuilder)
+        FinalQueryPart(
+            ctx, 
+            createConnection, 
+            None, 
+            defaultParamBuilder, 
+            defaultRowBuilder, 
+            cleanUpTemplate)
 ```
 and 
 ```fsharp 
     let buildQueryWithTimeout timeout ctx = 
-        FinalQueryPart(ctx, createConnection, Some timeout, defaultParamBuilder, defaultRowBuilder, string)
+        FinalQueryPart(
+            ctx, 
+            createConnection, 
+            Some timeout, 
+            defaultParamBuilder, 
+            defaultRowBuilder, 
+            cleanUpTemplate)
 ```
 In the second case another two functions must be defined:
 ```fsharp 
