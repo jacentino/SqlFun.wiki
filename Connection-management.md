@@ -1,6 +1,6 @@
 The first step is to define parameterless function creating a database connection:
 ```fsharp 
-    let createConnection () = new SqlConnection(connectionString)
+let createConnection () = new SqlConnection(connectionString)
 ```
 Connections are used in two contexts - when query code is generated, and when query functions are executed.
 
@@ -11,86 +11,86 @@ let sql commandText =
 ```
 and, if explicit timeouts must be specified:
 ```fsharp 
-    let sqlWithTimeout timeout commandText = 
-        sql createConnection (Some timeout) defaultParamBuilder defaultRowBuilder commandText
+let sqlWithTimeout timeout commandText = 
+    sql createConnection (Some timeout) defaultParamBuilder defaultRowBuilder commandText
 ```
 that generate code executing inline sql, and:
 ```fsharp 
-    let storedproc name = 
-        storedproc createConnection None defaultParamBuilder defaultRowBuilder name
+let storedproc name = 
+    storedproc createConnection None defaultParamBuilder defaultRowBuilder name
 ```
 and 
 ```fsharp 
-    let storedprocWithTimeout timeout name = 
-        storedproc createConnection (Some timeout) defaultParamBuilder defaultRowBuilder name
+let storedprocWithTimeout timeout name = 
+    storedproc createConnection (Some timeout) defaultParamBuilder defaultRowBuilder name
 ```
 generating code for stored procedure execution.  
 Additionally, when composite queries are used:
 ```fsharp 
-    let buildQuery ctx = 
-        FinalQueryPart(
-            ctx, 
-            createConnection, 
-            None, 
-            defaultParamBuilder, 
-            defaultRowBuilder, 
-            cleanUpTemplate)
+let buildQuery ctx = 
+    FinalQueryPart(
+        ctx, 
+        createConnection, 
+        None, 
+        defaultParamBuilder, 
+        defaultRowBuilder, 
+        cleanUpTemplate)
 ```
 and 
 ```fsharp 
-    let buildQueryWithTimeout timeout ctx = 
-        FinalQueryPart(
-            ctx, 
-            createConnection, 
-            Some timeout, 
-            defaultParamBuilder, 
-            defaultRowBuilder, 
-            cleanUpTemplate)
+let buildQueryWithTimeout timeout ctx = 
+    FinalQueryPart(
+        ctx, 
+        createConnection, 
+        Some timeout, 
+        defaultParamBuilder, 
+        defaultRowBuilder, 
+        cleanUpTemplate)
 ```
 for synchronous queries, and:
 ```fsharp 
-    let buildQuery ctx = async {
-        return FinalQueryPart(
-                  ctx, 
-                  createConnection, 
-                  None, 
-                  defaultParamBuilder, 
-                  defaultRowBuilder, 
-                  cleanUpTemplate)
-    }
+let buildQuery ctx = async {
+    return FinalQueryPart(
+              ctx, 
+              createConnection, 
+              None, 
+              defaultParamBuilder, 
+              defaultRowBuilder, 
+              cleanUpTemplate)
+}
 ```
 and 
 ```fsharp 
-    let buildQueryWithTimeout timeout ctx = async {
-        return FinalQueryPart(
-                  ctx, 
-                  createConnection, 
-                  Some timeout, 
-                  defaultParamBuilder, 
-                  defaultRowBuilder, 
-                  cleanUpTemplate)
-    }
+let buildQueryWithTimeout timeout ctx = async {
+    return FinalQueryPart(
+              ctx, 
+              createConnection, 
+              Some timeout, 
+              defaultParamBuilder, 
+              defaultRowBuilder, 
+              cleanUpTemplate)
+}
 ```
 for asynchronous ones.
 In the second case another two functions must be defined:
 ```fsharp 
-    let run f = DbAction.run createConnection f
+let run f = DbAction.run createConnection f
 ```
 for synchronous execution, and:
 ```fsharp 
-    let runAsync f = AsyncDb.run createConnection f
+let runAsync f = AsyncDb.run createConnection f
 ```
 for asynchronous execution.
 
 Of course, it's possible to create DataContext and utilize it within the `use` statement:
 ```fsharp 
-    let createDataContext () = 
-        let c = createConnection()
-        c.Open()
-        c
+let createDataContext () = 
+    let c = createConnection()
+    c.Open()
+    c
  
-    use ctx = createDataContext()
-    let blog = getBlog id ctx
+use ctx = createDataContext()
+let blog = getBlog id ctx
     ...
 ```    
 but I don't recomend this approach.
