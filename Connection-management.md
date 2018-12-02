@@ -6,8 +6,8 @@ Connections are used in two contexts - when query code is generated, and when qu
 
 In the first case the connection creation function is wired-up by defining some functions:
 ```fsharp 
-    let sql commandText = 
-        sql createConnection None defaultParamBuilder defaultRowBuilder commandText
+let sql commandText = 
+    sql createConnection None defaultParamBuilder defaultRowBuilder commandText
 ```
 and, if explicit timeouts must be specified:
 ```fsharp 
