@@ -33,11 +33,9 @@ The result can be transformed with the `join` function:
         from tag t join post p on t.postId = p.id 
         where p.blogId = @id"
 
-        >> join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t })
-        |> curry  
+        >> DbAction.map (join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t }))
+  
 ```
-One drawback of the usage of `>>` operator is, that it accepts one-arg functions only. Therefore, a call to the `curry` function is needed to make possible use of two parameters.
-
 The query function may be async. In this case, the transformation looks quite similar:
 ```fsharp 
     let getPostsWithTags: int -> DataContext -> Post list Async = 
@@ -50,10 +48,9 @@ The query function may be async. In this case, the transformation looks quite si
              from tag t join post p on t.postId = p.id 
              where p.blogId = @id"
 
-        >> mapAsync (join (fun p -> p.id) 
+        >> AsyncDb.map (join (fun p -> p.id) 
                           (fun t -> t.postId) 
                           (fun p t -> { p with tags = t }))
-        |> curry 
 ```
 
 When following some simple naming conventions, i.e. 
@@ -73,8 +70,7 @@ the more concise join version can be used:
              from tag t join post p on t.postId = p.id 
              where p.blogId = @id"
 
-        >> mapAsync join<_, Tag>
-        |> curry 
+        >> AsyncDb.map join<_, Tag>
 ```
 
 ## Group rows of one denormalized result by some columns
@@ -97,8 +93,7 @@ It can be transformed using grouping by first item of a tuple:
                     t.postId as item_postId, t.name as item_name
              from post p left join tag t on t.postId = p.id
              where p.id = @id" 
-        >> group (fun p t -> { p with tags = aliasedAsItem t })       
-        |> curry
+        >> DbAction.map (group (fun p t -> { p with tags = aliasedAsItem t })       )
 ```
 In the example above, there are two 'name' columns. To make it possible to use aliasing, we use `aliasedAsItem` function, that allows to use item_{column name} aliases for detail data. There are also `group3` and `group4` functions.
 There is, of course, convention-based approach, that works when no tranformation of child list is needed and only one child list collection appears in a parent record:
@@ -109,8 +104,7 @@ There is, of course, convention-based approach, that works when no tranformation
                     t.postId, t.name as tagName
              from post p left join tag t on t.postId = p.id
              where p.id = @id" 
-        >> group<_, Tag>    
-        |> curry
+        >> DbAction.map group<_, Tag>    
 ```
 ## Consolidate many results to one root object
 
@@ -127,8 +121,7 @@ When reading one object and some detail data, no joining or grouping is needed. 
              from post 
              where blogId = @id"
 
-        >> (fun b p -> { b with posts = p })
-        |> curry
+        >> DbAction.map (fun b p -> { b with posts = p })
 ```
 As with join, when exactly one property of `<Child> list` exists, more concise way can be used:
 ```fsharp 
@@ -143,8 +136,7 @@ As with join, when exactly one property of `<Child> list` exists, more concise w
              from post 
              where blogId = @id"
 
-        >> update<_, Post>
-        |> curry
+        >> DbAction.map update<_, Post>
 ```
 ## Combining many transformations
 
@@ -164,8 +156,7 @@ Sometimes more, than two results should be joined. In this case we can use a mec
              from comment c join post p on c.postId = p.id 
              where p.blogId = @id"
 
-        >> (join<_, Tag> >-> join<_, Comment>)
-        |> curry 
+        >> DbAction.map (join<_, Tag> >-> join<_, Comment>)
 ```
 The `>->` operator combines two functions by passing result of the first one as a first argument of the second one:
 ```fsharp
@@ -199,8 +190,7 @@ In the example below the `>>-` operator is used to build nested hierarchy of pos
              from comment c join post p on c.postId = p.id 
              where p.blogId = @id"
 
-        >> mapAsync (update<_, Post> >>- (join<_, Tag> >-> join<_, Comment>))
-        |> curry
+        >> AsyncDb.map (update<_, Post> >>- (join<_, Tag> >-> join<_, Comment>))
 ```
 It's also possible to mix joins, groups and updates in one result transformation.
 
@@ -219,13 +209,11 @@ They can be called the same way, as other transformations:
 ```fsharp 
     let findPosts: (PostCriteria * SignatureCriteria) -> DataContext -> Post list =
         storedproc "FindPosts"
-        >> resultOnly id 
-        |> curry
+        >> DbAction.map resultOnly id 
 ```
 or in asynchronous mode:
 ```fsharp 
     let findPosts: (PostCriteria * SignatureCriteria) -> DataContext -> Post list Async =
         storedproc "FindPosts"
-        >> mapAsync (resultOnly id)
-        |> curry
+        >> AsyncDb.map (resultOnly id)
 ```
