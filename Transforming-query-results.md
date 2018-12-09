@@ -33,7 +33,9 @@ The result can be transformed with the `join` function:
         from tag t join post p on t.postId = p.id 
         where p.blogId = @id"
 
-        >> DbAction.map (join (fun p -> p.id) (fun t -> t.postId) (fun p t -> { p with tags = t }))
+        >> DbAction.map (join (fun p -> p.id) 
+                              (fun t -> t.postId) 
+                              (fun p t -> { p with tags = t }))
   
 ```
 The query function may be async. In this case, the transformation looks quite similar:
