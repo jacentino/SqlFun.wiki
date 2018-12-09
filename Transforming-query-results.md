@@ -49,8 +49,8 @@ The query function may be async. In this case, the transformation looks quite si
              where p.blogId = @id"
 
         >> AsyncDb.map (join (fun p -> p.id) 
-                          (fun t -> t.postId) 
-                          (fun p t -> { p with tags = t }))
+                             (fun t -> t.postId) 
+                             (fun p t -> { p with tags = t }))
 ```
 
 When following some simple naming conventions, i.e. 
