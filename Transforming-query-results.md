@@ -33,7 +33,6 @@ let getPostsWithTags: int -> DataContext -> Post list Async =
          select t.postId, t.name 
          from tag t join post p on t.postId = p.id 
          where p.blogId = @id"
-
     >> AsyncDb.map (join (fun p -> p.id) 
                          (fun t -> t.postId) 
                          (fun p t -> { p with tags = t }))
@@ -55,7 +54,6 @@ let getPostsWithTags: int -> DataContext -> Post list Async =
          select t.postId, t.name 
          from tag t join post p on t.postId = p.id 
          where p.blogId = @id"
-
     >> AsyncDb.map join<_, Tag>
 ```
 
@@ -106,7 +104,6 @@ let getBlogWithPosts: int -> DataContext -> Blog Async =
                 createdAt, modifiedAt, modifiedBy, status 
          from post 
          where blogId = @id"
-
     >> AsyncDb.map (fun b p -> { b with posts = p })
 ```
 As with join, when exactly one property of `<Child> list` exists, more concise way can be used:
@@ -121,7 +118,6 @@ let getBlogWithPosts: int -> DataContext -> Blog Async =
                 createdAt, modifiedAt, modifiedBy, status 
          from post 
          where blogId = @id"
-
     >> AsyncDb.map combine<_, Post>
 ```
 ## Combining many transformations
@@ -141,7 +137,6 @@ let getPostsWithTagsAndComments: int -> DataContext -> Post list Async =
          select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
          from comment c join post p on c.postId = p.id 
          where p.blogId = @id"
-
     >> AsyncDb.map (join<_, Tag> >-> join<_, Comment>)
 ```
 The `>->` operator combines two functions by passing result of the first one as a first argument of the second one:
@@ -175,8 +170,7 @@ let getBlogWithPostsWithTagsAndComments: int -> DataContext -> Blog Async =
          select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
          from comment c join post p on c.postId = p.id 
          where p.blogId = @id"
-
-    >> AsyncDb.map (update<_, Post> >>- (join<_, Tag> >-> join<_, Comment>))
+    >> AsyncDb.map (combine<_, Post> >>- (join<_, Tag> >-> join<_, Comment>))
 ```
 It's also possible to mix joins, groups and updates in one result transformation.
 
