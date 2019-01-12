@@ -4,24 +4,24 @@ Of course, as a function. Query parameters could be reflected as function parame
 
 E.g. the query:
 ```sql
-    select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
-    from Blog 
-    where id = @id
+select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+from Blog 
+where id = @id
 ```
 could be implemented as a function of type:
 ```fsharp 
-    val getBlog: int -> IDbConnection-> Blog
+val getBlog: int -> IDbConnection-> Blog
 ```
 Actually, instead of `IDbConnection`, SqlFun uses `DataContext` type, encapsulating connection and transaction:
 ```fsharp 
-    val getBlog: int -> DataContext -> Blog
+val getBlog: int -> DataContext -> Blog
 ```
 SqlFun alows to generate such a function:
 ```fsharp 
-    let getBlog: int -> DataContext -> Blog = 
-        sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
-             from Blog 
-             where id = @id"
+let getBlog: int -> DataContext -> Blog = 
+    sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy 
+         from Blog 
+         where id = @id"
 ```
 where `sql` is a function responsible for building query functions using runtime code generation.
 It generates:
@@ -36,10 +36,10 @@ A side-effect of code generation is a validation of sql commands and all necessa
 
 Couple of functions can be grouped in a module:
 ```fsharp 
-    module Blogging =     
-        let getBlog: int -> DataContext -> Blog = ...
-        let getPosts: int -> DataContext -> Post list = ...
-        let getComments: int -> DataContext -> Comment list = ...
+module Blogging =     
+    let getBlog: int -> DataContext -> Blog = ...
+    let getPosts: int -> DataContext -> Post list = ...
+    let getComments: int -> DataContext -> Comment list = ...
 ```
 
 And, since all variables are evaluated and assigned during the first access to the module contents, we obtain some level of type safety almost for free (one unit test per module is needed).
