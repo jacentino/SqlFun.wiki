@@ -2,25 +2,25 @@
 
 SqlFun provides two functions responsible for defining queries:
 ```fsharp 
-    val sql<'q> (commandText: string): 'q
+val sql<'q> (commandText: string): 'q
 ```
 that generates a function of type `'q` executing query specified by the `commandText` parameter.
 The second function:
 ```fsharp 
-    val storedproc<'q> (procedureName: string): 'q
+val storedproc<'q> (procedureName: string): 'q
 ```
 that generates a function of type `'q` executing stored procedure specified by `procedureName` parameter.
 Typically, these functions are used to define variables of modules, responsible for data access:
 ```fsharp 
-    module Blogging = 
+module Blogging = 
         
-       let getBlog: int -> DataContext -> Blog = 
-           sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy
-                from Blog 
-                where id = @id"
+   let getBlog: int -> DataContext -> Blog Async = 
+       sql "select id, name, title, description, owner, createdAt, modifiedAt, modifiedBy
+            from Blog 
+            where id = @id"
 
-       let findPosts: PostSearchCriteria -> DataContext -> (int * unit * Post list) =
-           storedproc "FindPosts"
+   let findPosts: PostSearchCriteria -> DataContext -> Async<int * unit * Post list> =
+       storedproc "FindPosts"
 ```
 **The one common constraint of query function is, that it must contain a parameter of the `IDbConnection` type (potentially indirectly) and if it can be executed within a transaction, `IDbTransaction` type parameter**. For convenience, there is the `DataContext` structure, that satisfies these constraints, since it contains fields of these type.  
 Additionally, functions executing stored procedures have to return 3-element tuples, since stored procedures return integer code, output parameters and query results.
