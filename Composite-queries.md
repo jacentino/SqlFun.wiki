@@ -29,8 +29,7 @@ where the parameter is a query template and return value is a query function. Th
 
         interface IQueryPart with
             override this.Combine (template: string) : 't = 
-                let exp = template 
-                          |> expandTemplate "WHERE-CLAUSE" "where " " and " "name like '%' + @name + '%'"
+                let exp = template |> expandTemplate "WHERE-CLAUSE" "where " " and " "name like '%' + @name + '%'"
                 let f = this.Combine<string -> 't> exp
                 f name
 ```
