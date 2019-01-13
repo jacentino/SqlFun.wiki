@@ -33,9 +33,8 @@ and define transformations slightly different:
     let buildCommentTree (cl: Comment PostRelated list) = 
         cl |> Seq.map (fun c -> c.related) |> buildTree
 
-    let getPostsWithComments: int -> DataContext -> Post list = 
+    let getPostsWithComments: int -> Post list AsyncDb = 
         sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from post where blogId = @id;
              select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt from comment c join post p on c.postId = p.id where p.blogId = @id"
-    >> join (fun p -> p.id) (fun c -> c.postId) (fun p cl -> { p with comments = buildCommentTree cl })
-    |> curry 
+    >> AsyncDb.map (join (fun p -> p.id) (fun c -> c.postId) (fun p cl -> { p with comments = buildCommentTree cl }))
 ```
