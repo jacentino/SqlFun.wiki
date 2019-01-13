@@ -39,6 +39,7 @@ let getPostsWithTags: int -> AsyncDb<Post> =
 ```
 Note, that we can not simply compose two functions, since the result is wrapped in the AsyncDb type.
 For this reason, the transformation is passed to `AsyncDb.map` function.
+
 When following some simple naming conventions, i.e. 
 * the join key has `Id`, `<Parent>Id` or '<Parent>_id` name in parent record (case insensitive), 
 * the join key has `<Parent>Id` or `<Parent>_id` in child record (case insensitive), 
