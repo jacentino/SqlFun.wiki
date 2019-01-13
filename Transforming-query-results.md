@@ -11,7 +11,7 @@ Most transformations fall into four categories.
 
 Function, returning two results, must return tuple:
 ```fsharp 
-let getPostsWithTags: int -> DataContext -> Post * Tag list = 
+let getPostsWithTags: int -> AsyncDb<Post * Tag list> = 
     sql "select id, blogId, name, title, content, author, 
                 createdAt, modifiedAt, modifiedBy, status 
          from post 
@@ -24,7 +24,7 @@ let getPostsWithTags: int -> DataContext -> Post * Tag list =
 The result can be transformed with the `join` function:
 
 ```fsharp 
-let getPostsWithTags: int -> DataContext -> Post list Async = 
+let getPostsWithTags: int -> AsyncDb<Post> = 
     sql "select id, blogId, name, title, content, author, 
                 createdAt, modifiedAt, modifiedBy, status 
          from post 
@@ -37,7 +37,8 @@ let getPostsWithTags: int -> DataContext -> Post list Async =
                          (fun t -> t.postId) 
                          (fun p t -> { p with tags = t }))
 ```
-
+Note, that we can not simply compose two functions, since the result is wrapped in the AsyncDb type.
+For this reason, the transformation is passed to `AsyncDb.map` function.
 When following some simple naming conventions, i.e. 
 * the join key has `Id`, `<Parent>Id` or '<Parent>_id` name in parent record (case insensitive), 
 * the join key has `<Parent>Id` or `<Parent>_id` in child record (case insensitive), 
@@ -45,7 +46,7 @@ When following some simple naming conventions, i.e.
 
 the more concise join version can be used:
 ```fsharp 
-let getPostsWithTags: int -> DataContext -> Post list Async = 
+let getPostsWithTags: int -> Post list AsyncDb = 
     sql "select id, blogId, name, title, content, author, 
                 createdAt, modifiedAt, modifiedBy, status 
          from post 
@@ -62,7 +63,7 @@ let getPostsWithTags: int -> DataContext -> Post list Async =
 The result, that is a product, can be represented as a list of tuples:
 
 ```fsharp 
-let getPostsWithTags: int -> DataContext -> (Post * Tag) list Async = 
+let getPostsWithTags: int -> (Post * Tag) list AsyncDb = 
     sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, 
                 p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
                 t.postId as item_postId, t.name as item_name
@@ -71,7 +72,7 @@ let getPostsWithTags: int -> DataContext -> (Post * Tag) list Async =
 ```
 It can be transformed using grouping by first item of a tuple:
 ```fsharp 
-let getPostsWithTags: int -> DataContext -> Post list Async = 
+let getPostsWithTags: int -> Post list AsyncDb = 
     sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, 
                 p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
                 t.postId as item_postId, t.name as item_name
@@ -82,7 +83,7 @@ let getPostsWithTags: int -> DataContext -> Post list Async =
 In the example above, there are two 'name' columns. To make it possible to use aliasing, we use `aliasedAsItem` function, that allows to use item_{column name} aliases for detail data. There are also `group3` and `group4` functions.
 There is, of course, convention-based approach, that works when no tranformation of child list is needed and only one child list collection appears in a parent record:
 ```fsharp 
-let getPostsWithTags: int -> DataContext -> Post list Async = 
+let getPostsWithTags: int -> Post list AsyncDb = 
     sql "select p.id, p.blogId, p.name, p.title, p.content, p.author, 
                 p.createdAt, p.modifiedAt, p.modifiedBy, p.status,
                 t.postId, t.name as tagName
@@ -94,7 +95,7 @@ let getPostsWithTags: int -> DataContext -> Post list Async =
 
 When reading one object and some detail data, no joining or grouping is needed. In this case, we can use ordinary function:
 ```fsharp 
-let getBlogWithPosts: int -> DataContext -> Blog Async = 
+let getBlogWithPosts: int -> Blog AsyncDb = 
     sql "select id, name, title, description, owner, 
                 createdAt, modifiedAt, modifiedBy 
          from Blog 
@@ -108,7 +109,7 @@ let getBlogWithPosts: int -> DataContext -> Blog Async =
 ```
 As with join, when exactly one property of `<Child> list` exists, more concise way can be used:
 ```fsharp 
-let getBlogWithPosts: int -> DataContext -> Blog Async = 
+let getBlogWithPosts: int -> Blog AsyncDb = 
     sql "select id, name, title, description, owner, 
                 createdAt, modifiedAt, modifiedBy 
          from Blog 
@@ -124,7 +125,7 @@ let getBlogWithPosts: int -> DataContext -> Blog Async =
 
 Sometimes more, than two results should be joined. In this case we can use a mechanism, that combine joins:
 ```fsharp 
-let getPostsWithTagsAndComments: int -> DataContext -> Post list Async = 
+let getPostsWithTagsAndComments: int -> Post list AsyncDb = 
     sql "select id, blogId, name, title, content, author, 
                 createdAt, modifiedAt, modifiedBy, status 
          from post 
@@ -152,7 +153,7 @@ let (>>-) f g = fun (t1, t2) -> f(t1, g(t2))
 It allows to define deep hierarchies.
 In the example below the `>>-` operator is used to build nested hierarchy of posts with tags and comments, then add them to a blog:
 ```fsharp
-let getBlogWithPostsWithTagsAndComments: int -> DataContext -> Blog Async = 
+let getBlogWithPostsWithTagsAndComments: int -> Blog AsyncDb = 
     sql "select id, name, title, description, owner, 
                 createdAt, modifiedAt, modifiedBy 
          from Blog 
@@ -188,7 +189,7 @@ that ignores return code and results, and returns output parameters.
 They can be called the same way, as other transformations:
 
 ```fsharp 
-let findPosts: (PostCriteria * SignatureCriteria) -> DataContext -> Post list Async =
+let findPosts: (PostCriteria * SignatureCriteria) -> Post list AsyncDb =
     storedproc "FindPosts"
     >> AsyncDb.map (resultOnly id)
 ```
