@@ -8,7 +8,7 @@ To make it work, you have to write initialization code another way:
 ```fsharp 
     let createConnection () = new NpgsqlConnection(connectionString)
 
-    let sql commandText = NpgSql.sql createConnection None defaultParamBuilder commandText
+    let sql commandText = sql createConnection None NpgSql.defaultParamBuilder defaultRowBuilder commandText
 
-    let storedproc name = NpgSql.storedproc createConnection None defaultParamBuilder name
+    let storedproc name = storedproc createConnection None NpgSql.defaultParamBuilder defaultRowBuilder name
 ```
