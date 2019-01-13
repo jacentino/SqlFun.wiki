@@ -26,7 +26,7 @@ module Blogging =
 Additionally, functions executing stored procedures have to return 3-element tuples, since stored procedures return integer code, output parameters and query results.
 
 `DataContext` parameter can be hidden for readeability using `DbAction` or `AsyncDb` alias, e.g.:
-
+```
 module Blogging = 
         
    let getBlog: int -> Blog AsyncDb = 
