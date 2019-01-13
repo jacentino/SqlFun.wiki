@@ -29,7 +29,8 @@ where the parameter is a query template and return value is a query function. Th
 
         interface IQueryPart with
             override this.Combine (template: string) : 't = 
-                let exp = template |> expandTemplate "WHERE-CLAUSE" "where " " and " "name like '%' + @name + '%'"
+                let exp = template 
+                          |> expandTemplate "WHERE-CLAUSE" "where " " and " "name like '%' + @name + '%'"
                 let f = this.Combine<string -> 't> exp
                 f name
 ```
@@ -111,13 +112,14 @@ Before we can use the `FinalQueryPart` class, we have to bind the function creat
     let createConnection () = new SqlConnection(connectionString)
     
     let buildQuery ctx = async {
-        FinalQueryPart(ctx, createConnection, None, defaultParamBuilder)
+        FinalQueryPart(ctx, createConnection, None, defaultParamBuilder, cleanUpTemplate)
     }
 ```
 The last step is to specify SQL template:
 ```fsharp 
     let selectPosts (next: QueryPart): Post list = 
-        next |> withTemplate "select p.id, p.blogId, p.name, p.title, p.content, p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status
+        next |> withTemplate "select p.id, p.blogId, p.name, p.title, p.content, 
+                                     p.author, p.createdAt, p.modifiedAt, p.modifiedBy, p.status
                               from post p
                               {{WHERE-CLAUSE}}
                               {{ORDER-BY-CLAUSE}}"
