@@ -48,5 +48,8 @@ asyncdb {
     do! insertTags postId tags
 } |> runAsync
 ```
+For convenience, functions having one `DataContext` parameter are aliased
 
+* 'DbAction<'t>` for synchronous results (i.e. `DataContext -> 't`)
+* `AsyncDb<'t>` for asynchronous ones (i.e. `DataContext -> 't Async`)
     
