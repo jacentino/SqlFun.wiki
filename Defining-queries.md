@@ -7,7 +7,7 @@ val sql<'q> (commandText: string): 'q
 that generates a function of type `'q` executing query specified by the `commandText` parameter.
 The second function:
 ```fsharp 
-val storedproc<'q> (procedureName: string): 'q
+val proc<'q> (procedureName: string): 'q
 ```
 that generates a function of type `'q` executing stored procedure specified by `procedureName` parameter.
 Typically, these functions are used to define variables of modules, responsible for data access:
@@ -20,7 +20,7 @@ module Blogging =
             where id = @id"
 
    let findPosts: PostSearchCriteria -> DataContext -> Async<int * unit * Post list> =
-       storedproc "FindPosts"
+       proc "FindPosts"
 ```
 **The one common constraint of query function is, that it must contain a parameter of the `IDbConnection` type (potentially indirectly) and if it can be executed within a transaction, `IDbTransaction` type parameter**. For convenience, there is the `DataContext` structure, that satisfies these constraints, since it contains fields of these type.  
 Additionally, functions executing stored procedures have to return 3-element tuples, since stored procedures return integer code, output parameters and query results.
