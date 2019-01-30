@@ -19,7 +19,7 @@ Firstly, the parameter builder function must be defined:
         else
             defaultPB prefix name expr names
 ```
-Then, instead of defaultParamBuilder, the custom one should be used in configuration code:
+Then, instead of default paramBuilder, the composition with custom one should be used in configuration code:
 ```fsharp 
     let createConnection () = new SqlConnection(connectionString)
 
