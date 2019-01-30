@@ -1,28 +1,28 @@
 The first step is to define parameterless function creating a database connection:
 ```fsharp 
 let createConnection () = new SqlConnection(connectionString)
+let generatorConfig = createDefaultConfig createConnection
 ```
 Connections are used in two contexts - when query code is generated, and when query functions are executed.
 
 In the first case the connection creation function is wired-up by defining some functions:
 ```fsharp 
-let sql commandText = 
-    sql createConnection None defaultParamBuilder defaultRowBuilder commandText
+let sql commandText = sql generatorConfig commandText
 ```
 and, if explicit timeouts must be specified:
 ```fsharp 
 let sqlWithTimeout timeout commandText = 
-    sql createConnection (Some timeout) defaultParamBuilder defaultRowBuilder commandText
+    sql { generatorConfig with timeout = (Some timeout) } commandText
 ```
 that generate code executing inline sql, and:
 ```fsharp 
-let storedproc name = 
-    storedproc createConnection None defaultParamBuilder defaultRowBuilder name
+let proc name = 
+    proc generatorConfig name
 ```
 and 
 ```fsharp 
-let storedprocWithTimeout timeout name = 
-    storedproc createConnection (Some timeout) defaultParamBuilder defaultRowBuilder name
+let procWithTimeout timeout name = 
+    proc { generatorConfig with timeout = (Some timeout) } name
 ```
 generating code for stored procedure execution.  
 
@@ -34,24 +34,14 @@ let run f = DbAction.run createConnection f
 ```
 and, additionally, when composite queries are used:
 ```fsharp 
-let buildQuery ctx = 
-    FinalQueryPart(
-        ctx, 
-        createConnection, 
-        None, 
-        defaultParamBuilder, 
-        defaultRowBuilder, 
-        cleanUpTemplate)
+let buildQuery ctx = FinalQueryPart(ctx, generatorConfig, cleanUpTemplate)
 ```
 or with timeout:
 ```fsharp 
 let buildQueryWithTimeout timeout ctx = 
     FinalQueryPart(
         ctx, 
-        createConnection, 
-        Some timeout, 
-        defaultParamBuilder, 
-        defaultRowBuilder, 
+        { generatorConfig with timeout = (Some timeout) }, 
         cleanUpTemplate)
 ```
 For asynchronous execution these function should be defined as follows:
@@ -61,13 +51,7 @@ let run f = AsyncDb.run createConnection f
 and 
 ```fsharp 
 let buildQuery ctx = async {
-    return FinalQueryPart(
-              ctx, 
-              createConnection, 
-              None, 
-              defaultParamBuilder, 
-              defaultRowBuilder, 
-              cleanUpTemplate)
+    return FinalQueryPart(ctx, generatorConfig, cleanUpTemplate)
 }
 ```
 or
@@ -75,10 +59,7 @@ or
 let buildQueryWithTimeout timeout ctx = async {
     return FinalQueryPart(
               ctx, 
-              createConnection, 
-              Some timeout, 
-              defaultParamBuilder, 
-              defaultRowBuilder, 
+              { generatorConfig with timeout = (Some timeout) }, 
               cleanUpTemplate)
 }
 ```
