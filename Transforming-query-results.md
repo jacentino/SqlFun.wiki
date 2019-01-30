@@ -191,6 +191,6 @@ They can be called the same way, as other transformations:
 
 ```fsharp 
 let findPosts: (PostCriteria * SignatureCriteria) -> Post list AsyncDb =
-    storedproc "FindPosts"
+    proc "FindPosts"
     >> AsyncDb.map (resultOnly id)
 ```
