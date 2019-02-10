@@ -1,25 +1,47 @@
 SqlFun allows to intercept parameter creation. That is the moment conversions are applied.  
-Firstly, the parameter builder function must be defined:
+We can either convert particuler value to another type (i.e. generate code for it) 
+and then pass it to default parameter builder, or even create command parameter and add it to a command.
+E.g. parameter builder converting list of int values to comma separated string could look like this:
+
+```fsharp
+let listToStringParamBuilder defaultPB prefix name (expr: Expression) names = 
+    match expr.Type with 
+    | CollectionOf itemType when itemType = typeof<int> ->
+        let convert (list: int list) = list |> List.map string |> String.concat ","
+        let convertExpr = (Expression.Invoke(Expression.Constant(Func<int list, string>(convert)), expr) :> Expression)
+        defaultPB prefix name convertExpr names
+    | _ ->
+        defaultPB prefix name expr names
+```
+More complex case is when a value can not be transform to one parameter. For example, list of values can be transformed to many command parameters:
 ```fsharp 
-    let myParamBuilder (defaultPB: ParamBuilder) (prefix: string) (name: string) (expr: Expression) (names: string list) = 
-        if expr.Type |> meetsSomeCriteria
-        then
+    let listParamBuilder isAllowed defaultPB prefix name (expr: Expression) names = 
+        match expr.Type with 
+        | CollectionOf itemType when isAllowed itemType ->
             [
                 prefix + name,
                 expr,
-                fun value (command: IDbCommand) ->
-                    let param = new SqlClient.SqlParameter()
-                    param.ParameterName <- "@" + name
-                    if value <> null then
-                        param.Value <- performTypeConversion (value)
-                    command.Parameters.Add(param)
+                fun (value: obj) (command: IDbCommand) ->
+                    let first = command.Parameters.Count
+                    for v in value :?> System.Collections.IEnumerable do
+                        let param = command.CreateParameter()
+                        param.ParameterName <- "@" + name + string(command.Parameters.Count - first)
+                        param.Value <- v
+                        command.Parameters.Add(param) |> ignore
+                    let names = [| for i in 0..command.Parameters.Count - first - 1 -> "@" + name + string(i) |] 
+                    let newCommandText = command.CommandText.Replace("@" + name, names |> String.concat ",")
+                    command.CommandText <- newCommandText
+                    command.Parameters.Count
                 ,
-                getDefaultValue expr.Type 
-            ]
-        else
+                [ getFakeValue itemType ] :> obj
+            ]       
+        | _ ->
             defaultPB prefix name expr names
 ```
-Then, instead of default paramBuilder, the composition with custom one should be used in configuration code:
+Of course, when more parameters are needed, the original SQL command must be modified, which is implemented in the
+example above, in lines 14-16.
+
+To make everything work, instead of default paramBuilder, the composition with custom one should be used in configuration code:
 ```fsharp 
     let createConnection () = new SqlConnection(connectionString)
 
