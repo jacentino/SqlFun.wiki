@@ -8,8 +8,8 @@ let listToStringParamBuilder defaultPB prefix name (expr: Expression) names =
     match expr.Type with 
     | CollectionOf itemType when itemType = typeof<int> ->
         let convert (list: int list) = list |> List.map string |> String.concat ","
-        let convertExpr = (Expression.Invoke(Expression.Constant(Func<int list, string>(convert)), expr) :> Expression)
-        defaultPB prefix name convertExpr names
+        let convertExpr = Expression.Invoke(Expression.Constant(Func<int list, string>(convert)), expr) 
+        defaultPB prefix name (convertExpr :> Expression) names
     | _ ->
         defaultPB prefix name expr names
 ```
@@ -28,8 +28,10 @@ More complex case is when a value can not be transform to one parameter. For exa
                         param.ParameterName <- "@" + name + string(command.Parameters.Count - first)
                         param.Value <- v
                         command.Parameters.Add(param) |> ignore
-                    let names = [| for i in 0..command.Parameters.Count - first - 1 -> "@" + name + string(i) |] 
-                    let newCommandText = command.CommandText.Replace("@" + name, names |> String.concat ",")
+                    let names = [| for i in 0..command.Parameters.Count - first - 1 do
+                                      yield "@" + name + string(i) 
+                                |] |> String.concat ","
+                    let newCommandText = command.CommandText.Replace("@" + name, names)
                     command.CommandText <- newCommandText
                     command.Parameters.Count
                 ,
