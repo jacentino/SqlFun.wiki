@@ -1,6 +1,6 @@
 One of the coolest features of ADO.NET provider are table-valued parameters. They greatly simplify bulk operations. 
 Create user defined table type, and you can pass data table as parameter, if it reflects the table type structure.
-```tsql
+```sql
 CREATE TYPE [dbo].[Tag] AS TABLE(
 	[postId] [int] NOT NULL,
 	[name] [nvarchar](50) NOT NULL
