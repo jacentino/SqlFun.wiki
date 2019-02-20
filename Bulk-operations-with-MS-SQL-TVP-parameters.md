@@ -21,8 +21,9 @@ let updateTags: Post -> DataContext -> unit =
 To make this feature available, you have to define sql and storedproc functions using defaults from SqlFun.MsSql instead of SqlFun.Queries:
 ```fsharp 
 let createConnection () = new SqlConnection(connectionString)
+let generatorConfig = MsSql.createDefaultConfig createConnection
 
-let sql command = sql createConnection None MsSql.defaultParamBuilder defaultRowBuilder command
+let sql commandText = sql generatorConfig commandText
 
-let storedproc procName = storedproc createConnection None MsSql.defaultParamBuilder defaultRowBuilder command
+let proc procName = proc generatorConfig procName
 ```
