@@ -35,7 +35,7 @@ module Blogging =
             where id = @id"
 
    let findPosts: PostSearchCriteria -> AsyncDb<int * unit * Post list> =
-       storedproc "FindPosts"
+       proc "FindPosts"
 ```
 ## Parameters
 
