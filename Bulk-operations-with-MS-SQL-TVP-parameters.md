@@ -1,9 +1,9 @@
 One of the coolest features of ADO.NET provider are table-valued parameters. They greatly simplify bulk operations. 
 Create user defined table type, and you can pass data table as parameter, if it reflects the table type structure.
 ```sql
-CREATE TYPE [dbo].[Tag] AS TABLE(
-	[postId] [int] NOT NULL,
-	[name] [nvarchar](50) NOT NULL
+create type dbo.Tag as table(
+	postId int not null,
+	name nvarchar(50) not null
 )
 ```
 With SqlFun, you can use TVP-s even easier way, since you can use list of records, instead of a data table:
