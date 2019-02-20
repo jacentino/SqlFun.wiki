@@ -1,6 +1,11 @@
 One of the coolest features of ADO.NET provider are table-valued parameters. They greatly simplify bulk operations. 
 Create user defined table type, and you can pass data table as parameter, if it reflects the table type structure.
-
+```tsql
+CREATE TYPE [dbo].[Tag] AS TABLE(
+	[postId] [int] NOT NULL,
+	[name] [nvarchar](50) NOT NULL
+)
+```
 With SqlFun, you can use TVP-s even easier way, since you can use list of records, instead of a data table:
 ```fsharp 
 let updateTags: int -> Tag list -> DataContext -> unit = 
