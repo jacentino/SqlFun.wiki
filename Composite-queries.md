@@ -106,12 +106,13 @@ let sortPostsBy orders next =
         next
 
 ```
-Before we can use the `FinalQueryPart` class, we have to bind the function creating connection to it:
+Before we can use the `FinalQueryPart` class, we have to bind query generation config to it:
 ```fsharp 
 let createConnection () = new SqlConnection(connectionString)
-    
+let generatorConfig = createDefaultConfig createConnection
+
 let buildQuery ctx = async {
-    FinalQueryPart(ctx, createConnection, None, defaultParamBuilder, cleanUpTemplate)
+    FinalQueryPart(ctx, generatorConfig, cleanUpTemplate)
 }
 ```
 The last step is to specify SQL template:
