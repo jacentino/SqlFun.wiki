@@ -39,7 +39,7 @@ module Blogging =
 ```
 ## Parameters
 
-Function parameters are mapped to query parameters. Valid parametr types are:
+Function parameters are mapped to query parameters. Valid parameter types are:
 
 * basic types
 * enums
