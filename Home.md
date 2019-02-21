@@ -23,7 +23,7 @@ SqlFun is a tool for writing data access code in F#.
 
 [Custom conversions](https://github.com/jacentino/SqlFun/wiki/Custom-conversions)
 
-[Bulk operations with MS SQL TVP parameters](https://github.com/jacentino/SqlFun/wiki/MS-SQL-specific-features)
+[Bulk operations with MS SQL TVP parameters](https://github.com/jacentino/SqlFun/wiki/Bulk-operations-with-MS-SQL-TVP-parameters)
 
 [Utilizing PostgreSQL array parameters](https://github.com/jacentino/SqlFun/wiki/PostgreSQL-specific-features)
 
