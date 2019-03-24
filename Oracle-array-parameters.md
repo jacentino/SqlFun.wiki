@@ -12,3 +12,9 @@ All arrays must have the same length.
 The command will be executed multiple times with array elements of subsequent indexes as parameters.
 
 Array parameter based updates are significantly faster, than simple ones.
+
+The extension works, when default oracle config is used:
+
+```fsharp
+let generatorConfig = Oracle.createDefaultConfig createConnection
+```
