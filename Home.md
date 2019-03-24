@@ -27,6 +27,8 @@ SqlFun is a tool for writing data access code in F#.
 
 [Utilizing PostgreSQL array parameters](https://github.com/jacentino/SqlFun/wiki/Utilizing-PostgreSQL-array-parameters)
 
+[PostgreSQL Bulk Copy](https://github.com/jacentino/SqlFun/wiki/PostgreSQL-Bulk-Copy)
+
 ## Tips & tricks
 
 [Type safety](https://github.com/jacentino/SqlFun/wiki/Type-safety)
