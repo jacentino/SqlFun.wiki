@@ -8,5 +8,7 @@ let insertBlog: int[] -> string[] -> string[] -> string[] -> string[] -> DateTim
          values (:blogid, :name, :title, :description, :owner, :createdAt)"
 ```
 All arrays must have the same length.
+
 The command will be executed multiple times with array elements of subsequent indexes as parameters.
+
 Array parameter based updates are significantly faster, than simple ones.
