@@ -45,8 +45,8 @@ Function parameters are mapped to query parameters. Valid parameter types are:
 * enums
 * records
 * tuples
-* lists of records (for MsSql extension)
-* lists of basic types (for PostgreSQL extension)
+* lists/arrays/sets/sequences of records (for MsSql extension)
+* lists/arrays/sets/sequences of basic types (for PostgreSQL extension)
 * options
 
 Tuple elements and parameters of basic types are mapped positionally, fields of records are mapped by name.
@@ -60,9 +60,19 @@ Query results are mapped to function return types. Valid return types are:
 * enums
 * records
 * tuples (used for queries returning multiple results)
-* lists of records
-* lists of tuples
+* lists/arrays/sets/sequences of records
+* lists/arrays/sets/sequences of tuples
+* options
+* ResultStream for queries returning single results
+
+Valid record field types are:
+* basic types
+* enums
+* records
+* tuples of records
+* lists/arrays/sets/sequences of records
+* lists/arrays/sets/sequences of tuples
 * options
 
-Each return type element must be represented by some result value, except record fields of type `list`. They are meant as 
+Each return type element must be represented by some result value, except record fields of collection types, i.e. `list`, `array`, `set` and `sequence`. They are meant as 
 a basis for result transformations, e.g. joining two lists by key, etc.
