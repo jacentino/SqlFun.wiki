@@ -31,6 +31,8 @@ SqlFun is a tool for writing data access code in F#.
 
 [Oracle array parameters](https://github.com/jacentino/SqlFun/wiki/Oracle-array-parameters)
 
+[Processing large results](https://github.com/jacentino/SqlFun/wiki/Processing-large-results)
+
 ## Tips & tricks
 
 [Type safety](https://github.com/jacentino/SqlFun/wiki/Type-safety)
