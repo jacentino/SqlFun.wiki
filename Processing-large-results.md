@@ -3,28 +3,28 @@ The `ResultStream<'t>` class allows to read data sequentially. It keeps open rea
 the result is read to the end, all the stream is explicitly disposed.
 To use the streaming functionality, it's enough to define query function with `ResultStream` as a result, e.g:
 
-```
+```fsharp
 let getAllCOmments: int -> AsyncDb<ResultStream<Comment>> = 
     sql "select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
          from comment c join post p on c.postId = p.id 
          where p.blogId = @i"
-```fsharp
+```
 
 When iterating whole result set, simple function call is enough:
 
-```
+```fsharp
 asyncdb {
     for c in getAllComments blogId do
         ...
 } |> runAsync 
-```fsharp
+```
 
 If we intend to break iteration, the preferred way is to enclose the result stream in a use statement:
 
-```
+```fsharp
 asyncdb {
     use! comments = getAllComments blogId 
     for c in comments do
         ...
 } |> runAsync 
-```fsharp
+```
