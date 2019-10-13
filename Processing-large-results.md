@@ -9,17 +9,15 @@ let getAllCOmments: int -> AsyncDb<ResultStream<Comment>> =
          from comment c join post p on c.postId = p.id 
          where p.blogId = @i"
 ```
-
-When iterating whole result set, simple function call is enough:
-
+Since it implements `seq` interface, it can be iterated as any other collection:
 ```fsharp
 asyncdb {
     for c in getAllComments blogId do
         ...
 } |> runAsync 
 ```
-
-If we intend to break iteration, the preferred way is to enclose the result stream in a use statement:
+When iterating whole result set, simple function call is enough, but if we intend to break iteration, 
+the preferred way is to enclose the result stream in a use statement:
 
 ```fsharp
 asyncdb {
