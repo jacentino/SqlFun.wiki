@@ -4,7 +4,7 @@ the result is read to the end, or the stream is explicitly disposed.
 To use the streaming functionality, it's enough to define query function with `ResultStream` as a result, e.g:
 
 ```fsharp
-let getAllCOmments: int -> AsyncDb<ResultStream<Comment>> = 
+let getAllComments: int -> AsyncDb<ResultStream<Comment>> = 
     sql "select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
          from comment c join post p on c.postId = p.id 
          where p.blogId = @i"
