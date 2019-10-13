@@ -7,7 +7,7 @@ To use the streaming functionality, it's enough to define query function with `R
 let getAllComments: int -> AsyncDb<ResultStream<Comment>> = 
     sql "select c.id, c.postId, c.parentId, c.content, c.author, c.createdAt 
          from comment c join post p on c.postId = p.id 
-         where p.blogId = @i"
+         where p.blogId = @id"
 ```
 Since it implements `seq` interface, it can be iterated as any other collection:
 ```fsharp
