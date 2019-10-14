@@ -46,7 +46,7 @@ Function parameters are mapped to query parameters. Valid parameter types are:
 * records
 * tuples
 * lists/arrays/sets/sequences of records (for MsSql extension)
-* lists/arrays/sets/sequences of basic types (for PostgreSQL extension)
+* arrays of basic types (for PostgreSQL and Oracle extensions)
 * options
 
 Tuple elements and parameters of basic types are mapped positionally, fields of records are mapped by name.
@@ -73,6 +73,43 @@ Valid record field types are:
 * lists/arrays/sets/sequences of records
 * lists/arrays/sets/sequences of tuples
 * options
+
+Consider following record type:
+
+```fsharp
+type Blog = {
+    id: int
+    name: string
+    title: string
+    description: string
+    owner: string
+    createdAt: DateTime
+    modifiedAt: DateTime option
+    modifiedBy: string option
+    posts: Post list
+}
+```
+
+The query function result can be `Blog` itself, `option<Blog>`, `list<Blog>`, `array<Blog>`, [`ResultStream<Blog>`](https://github.com/jacentino/SqlFun/wiki/Processing-large-results), etc...
+The record can contain subrecords:
+
+```fsharp
+type Signature = {
+    owner: string
+    createdAt: DateTime
+    modifiedAt: DateTime option
+    modifiedBy: string option
+} 
+
+type Blog = {
+    id: int
+    name: string
+    title: string
+    description: string
+    signature: Signature
+    posts: Post list
+}
+```
 
 Each return type element must be represented by some result value, except record fields of collection types, i.e. `list`, `array`, `set` and `sequence`. They are meant as 
 a basis for result transformations, e.g. joining two lists by key, etc.
