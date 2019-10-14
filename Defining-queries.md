@@ -90,7 +90,8 @@ type Blog = {
 }
 ```
 
-The query function result can be `Blog` itself, `option<Blog>`, `list<Blog>`, `array<Blog>`, [`ResultStream<Blog>`](https://github.com/jacentino/SqlFun/wiki/Processing-large-results), etc...
+The query function result can be `Blog` itself, `option<Blog>`, `list<Blog>`, `array<Blog>`, [`ResultStream<Blog>`](https://github.com/jacentino/SqlFun/wiki/Processing-large-results), or even `list<Blog * Post>`.
+
 The record can contain subrecords:
 
 ```fsharp
@@ -110,6 +111,18 @@ type Blog = {
     posts: Post list
 }
 ```
+If some subrecord is used more, than once, it can be prefixed to avoid name clashes:
+
+```fsharp
+type Blog = {
+    id: int
+    name: string
+    title: string
+    description: string
+    [<Prefixed("blog_sig")>] signature: Signature
+    posts: Post list
+}
+```
 
 Each return type element must be represented by some result value, except record fields of collection types, i.e. `list`, `array`, `set` and `sequence`. They are meant as 
-a basis for result transformations, e.g. joining two lists by key, etc.
+a basis for result [transformations](https://github.com/jacentino/SqlFun/wiki/Transforming-query-results), e.g. joining two lists by key, etc.
