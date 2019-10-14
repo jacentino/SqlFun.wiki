@@ -11,7 +11,7 @@ Most transformations fall into four categories.
 
 Function, returning two results, must return tuple:
 ```fsharp 
-let getPostsWithTags: int -> AsyncDb<Post * Tag list> = 
+let getPostsWithTags: int -> AsyncDb<Post list * Tag list> = 
     sql "select id, blogId, name, title, content, author, 
                 createdAt, modifiedAt, modifiedBy, status 
          from post 
@@ -24,7 +24,7 @@ let getPostsWithTags: int -> AsyncDb<Post * Tag list> =
 The result can be transformed with the `join` function:
 
 ```fsharp 
-let getPostsWithTags: int -> AsyncDb<Post> = 
+let getPostsWithTags: int -> AsyncDb<Post list> = 
     sql "select id, blogId, name, title, content, author, 
                 createdAt, modifiedAt, modifiedBy, status 
          from post 
