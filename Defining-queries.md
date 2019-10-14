@@ -19,11 +19,24 @@ module Blogging =
             from Blog 
             where id = @id"
 
+   let getPostsWithTags: int -> AsyncDb<Post list * Tag list> = 
+       sql "select id, blogId, name, title, content, author, 
+                   createdAt, modifiedAt, modifiedBy, status 
+            from post 
+            where blogId = @id;   
+          
+            select t.postId, t.name 
+            from tag t join post p on t.postId = p.id 
+            where p.blogId = @id"
+
    let findPosts: PostSearchCriteria -> DataContext -> Async<int * unit * Post list> =
        proc "FindPosts"
 ```
-**The one common constraint of query function is, that it must contain a parameter of the `IDbConnection` type (potentially indirectly) and if it can be executed within a transaction, `IDbTransaction` type parameter**. For convenience, there is the `DataContext` structure, that satisfies these constraints, since it contains fields of these type.  
+Queries can return multiple results. Corresponding result structures must be tuples with the same number of elements.
+
 Additionally, functions executing stored procedures have to return 3-element tuples, since stored procedures return integer code, output parameters and query results.
+
+**The one common constraint of query function is, that it must contain a parameter of the `IDbConnection` type (potentially indirectly) and if it can be executed within a transaction, `IDbTransaction` type parameter**. For convenience, there is the `DataContext` structure, that satisfies these constraints, since it contains fields of these type.  
 
 `DataContext` parameter can be hidden for readeability using `DbAction` or `AsyncDb` type alias, e.g.:
 ```fsharp
