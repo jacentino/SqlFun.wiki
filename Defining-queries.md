@@ -119,10 +119,11 @@ type Blog = {
     name: string
     title: string
     description: string
-    [<Prefixed("blog_sig")>] signature: Signature
+    [<Prefixed("blog_sig_")>] signature: Signature
     posts: Post list
 }
 ```
+In this case, names of columns, corresponding to `Signature` fields, must be `blog_sig_owner`, `blog_sig_createdAt`, `blog_sig_modifiedAt` and `blog_sig_modifiedBy`.
 
 Each return type element must be represented by some result value, except record fields of collection types, i.e. `list`, `array`, `set` and `sequence`. They are meant as 
 a basis for result [transformations](https://github.com/jacentino/SqlFun/wiki/Transforming-query-results), e.g. joining two lists by key, etc.
