@@ -90,7 +90,7 @@ type Blog = {
 }
 ```
 
-The query function result can be `Blog` itself, `option<Blog>`, `list<Blog>`, `array<Blog>`, [`ResultStream<Blog>`](https://github.com/jacentino/SqlFun/wiki/Processing-large-results), or even `list<Blog * Post>`.
+The query function result can be `Blog` itself, `option<Blog>`, `list<Blog>`, `array<Blog>`, [`ResultStream<Blog>`](https://github.com/jacentino/SqlFun/wiki/Processing-large-results), or even `list<Blog * Post>`, potentially wrapped in `DbAction` or `AsyncDb`.
 
 The record can contain subrecords:
 
@@ -123,7 +123,7 @@ type Blog = {
     posts: Post list
 }
 ```
-In this case, names of columns, corresponding to `Signature` fields, must be `blog_sig_owner`, `blog_sig_createdAt`, `blog_sig_modifiedAt` and `blog_sig_modifiedBy`.
+In this case, names of columns, corresponding to `Signature` fields, must be `blog_sig_owner`, `blog_sig_createdAt`, `blog_sig_modifiedAt` and `blog_sig_modifiedBy`. `Prefixed` attribute can be also specified without parameter. In this case, column names are prefixed with field name of subrecord ("signature" in the above example).
 
 Each return type element must be represented by some result value, except record fields of collection types, i.e. `list`, `array`, `set` and `sequence`. They are meant as 
 a basis for result [transformations](https://github.com/jacentino/SqlFun/wiki/Transforming-query-results), e.g. joining two lists by key, etc.
