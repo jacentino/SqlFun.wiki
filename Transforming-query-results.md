@@ -180,7 +180,7 @@ It's also possible to mix joins, groups and updates in one result transformation
 
 There are two functions transforming tuples, returned from stored procedures:
 ```fsharp 
-resultOnly (map: 't -> 'u) (_: int, (), result: 't)
+resultOnly (_: int, (), result: 't)
 ```
 that ignores return code and output parameters, and returns query results with possible mapping function, and:
 ```fsharp 
@@ -192,5 +192,5 @@ They can be called the same way, as other transformations:
 ```fsharp 
 let findPosts: (PostCriteria * SignatureCriteria) -> Post list AsyncDb =
     proc "FindPosts"
-    >> AsyncDb.map (resultOnly id)
+    >> AsyncDb.map resultOnly
 ```
