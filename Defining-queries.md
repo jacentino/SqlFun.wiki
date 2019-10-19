@@ -211,7 +211,7 @@ type Blog = {
 }
 ```
 
-The query function result can be `Blog` itself, `option<Blog>`, `list<Blog>`, `array<Blog>`, [`ResultStream<Blog>`](https://github.com/jacentino/SqlFun/wiki/Processing-large-results), or even `list<Blog * Post>`, potentially wrapped in `DbAction` or `AsyncDb`.
+The query function result can be `Blog` itself, `option<Blog>`, `list<Blog>`, `array<Blog>`, [`ResultStream<Blog>`](https://github.com/jacentino/SqlFun/wiki/Processing-large-results), or even `list<Blog * Post>`, wrapped in `DbAction` or `AsyncDb`.
 
 The record can contain subrecords:
 
