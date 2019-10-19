@@ -165,11 +165,13 @@ let getSomePostsByTags: string list -> Post list AsyncDb =
                   createdAt, modifiedAt, modifiedBy, status"
 ```
 
-* use collections of records (works with MSSQL only, tableValueParamBuilder must be used):
+* use collections of records ([works with MSSQL only, tableValueParamBuilder must be used](https://github.com/jacentino/SqlFun/wiki/Bulk-operations-with-MS-SQL-TVP-parameters)):
 
+```fsharp
 let updateTags: int -> Tag list -> unit AsyncDb = 
     sql "delete from tag where postId = @id;
          insert into tag (postId, name) select @id, name from @tags"
+```
 
 ## Results
 
