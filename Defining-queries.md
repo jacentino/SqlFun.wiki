@@ -19,7 +19,7 @@ module Blogging =
             from Blog 
             where id = @id"
 
-   let getPostsWithTags: int -> AsyncDb<Post list * Tag list> = 
+   let getPostsWithTags: int -> DataContext -> Async<Post list * Tag list> = 
        sql "select id, blogId, name, title, content, author, 
                    createdAt, modifiedAt, modifiedBy, status 
             from post 
@@ -69,7 +69,9 @@ In the simplest case, some simple value representing record id or another column
 
 ```fsharp
 let getPostsCreatedBefore: DateTimeOffset -> Blog list AsyncDb = 
-    sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from Post
+    sql "select id, blogId, name, title, content, author, 
+                createdAt, modifiedAt, modifiedBy, status 
+         from Post
          where createdAt < @createdAt"
 ```
 
@@ -78,13 +80,45 @@ They can not be matched by name, since function args have no names:
 
 ```fsharp
 let getPostsCreatedBefore: int -> DateTimeOffset -> Blog list AsyncDb = 
-    sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from Post
+    sql "select id, blogId, name, title, content, author, 
+                createdAt, modifiedAt, modifiedBy, status 
+         from Post
          where blogId = @blogId and createdAt < @createdAt"
 ```
 
 It means, that query parameter names have no meaning, unless some parameter is used more than once (only the first occurance is matched with function parameter).
 
+The same stands for tuples of basic types:
 
+```fsharp
+let getPostsCreatedBefore: (int * DateTimeOffset) -> Blog list AsyncDb = 
+    sql "select id, blogId, name, title, content, author, 
+                createdAt, modifiedAt, modifiedBy, status 
+         from Post
+         where blogId = @blogId and createdAt < @createdAt"
+```
+
+Parameters can also be records, representing search criteria or data to insert/update:
+
+```fsharp
+type PostSearchCriteria = {
+    blogId: int option
+    title: string option
+    content: string option
+}
+```
+
+Record fields are matched with query parameters by name:
+
+```fsharp
+let findPostsByCriteria: PostSearchCriteria -> Post list AsyncDb = 
+    sql "select id, blogId, name, title, content, author, 
+                createdAt, modifiedAt, modifiedBy, status 
+         from post
+         where (blogId = @blogId or @blogId is null)
+           and (title like '%' + @title + '%' or @title is null)
+           and (content like '%' + @content + '%' or @content is null)"
+```
 
 ## Results
 
