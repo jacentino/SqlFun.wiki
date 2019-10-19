@@ -65,6 +65,27 @@ Function parameters are mapped to query parameters. Valid parameter types are:
 Tuple elements and parameters of basic types are mapped positionally, fields of records are mapped by name.
 When mapping records with fields of record type, hierarchy is not reflected in name, unless the `Prefixed` attribute is used. Each query parameter must be reflected by some function parameter.
 
+In the simplest case, some simple value representing record id or another column search value can be passed as a parameter:
+
+```fsharp
+let getPostsCreatedBefore: DateTimeOffset -> Blog list AsyncDb = 
+    sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from Post
+         where createdAt < @createdAt"
+```
+
+When more, than one parameter is used, subsequent function parameters are matched with query parameters positionally.
+They can not be matched by name, since function args have no names:
+
+```fsharp
+let getPostsCreatedBefore: int -> DateTimeOffset -> Blog list AsyncDb = 
+    sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status from Post
+         where blogId = @blogId and createdAt < @createdAt"
+```
+
+It means, that query parameter names have no meaning, unless some parameter is used more than once (only the first occurance is matched with function parameter).
+
+
+
 ## Results
 
 Query results are mapped to function return types. Valid return types are:
