@@ -106,6 +106,16 @@ type PostSearchCriteria = {
     title: string option
     content: string option
 }
+
+type SignatureSearchCriteria = {
+    author: string option
+    createdAtFrom: DateTime option
+    createdAtTo: DateTime option
+    modifiedAtFrom: DateTime option
+    modifiedAtTo: DateTime option
+    modifiedBy: string option
+    status: PostStatus option
+}
 ```
 
 Record fields are matched with query parameters by name:
@@ -119,6 +129,47 @@ let findPostsByCriteria: PostSearchCriteria -> Post list AsyncDb =
            and (title like '%' + @title + '%' or @title is null)
            and (content like '%' + @content + '%' or @content is null)"
 ```
+
+When more, than one record is used (e.g. tuple of records), matching is a mix of positional and name based mapping:
+
+```fsharp
+let findPostsByMoreCriteria: (PostSearchCriteria * SignatureSearchCriteria) -> Post list AsyncDb = 
+    sql "select id, blogId, name, title, content, author, 
+                createdAt, modifiedAt, modifiedBy, status 
+         from post
+         where (blogId = @blogId or @blogId is null)
+           and (title like '%' + @title + '%' or @title is null)
+           and (content like '%' + @content + '%' or @content is null)
+           and (author = @author or @author is null)
+           and (createdAt >= @createdAtFrom or @createdAtFrom is null)
+           and (createdAt <= @createdAtTo or @createdAtTo is null)
+           and (modifiedAt >= @modifiedAtFrom or @modifiedAtFrom is null)
+           and (modifiedAt <= @modifiedAtTo or @modifiedAtTo is null)
+           and (status = @status or @status is null)"
+```
+
+fields of each record are matched by name, but all fields of a first record must occur in a query before any field of
+a second record.
+
+Apart from this default mechanism, there are extensions, that allow to:
+
+* use collections of simple values as parameters (listParamBuilder must be used):
+
+```fsharp
+let getSomePostsByTags: string list -> Post list AsyncDb = 
+    sql "select id, blogId, p.name, title, content, author, 
+                createdAt, modifiedAt, modifiedBy, status 
+         from post p join tag t on t.postId = p.id
+         where t.name in (@tagName)
+         group by id, blogId, p.name, title, content, author, 
+                  createdAt, modifiedAt, modifiedBy, status"
+```
+
+* use collections of records (works with MSSQL only, tableValueParamBuilder must be used):
+
+let updateTags: int -> Tag list -> unit AsyncDb = 
+    sql "delete from tag where postId = @id;
+         insert into tag (postId, name) select @id, name from @tags"
 
 ## Results
 
