@@ -107,7 +107,7 @@ type PostSearchCriteria = {
     content: string option
 }
 
-type SignatureSearchCriteria = {
+type SignatureCriteria = {
     author: string option
     createdAtFrom: DateTime option
     createdAtTo: DateTime option
@@ -133,7 +133,7 @@ let findPostsByCriteria: PostSearchCriteria -> Post list AsyncDb =
 When more, than one record is used (e.g. tuple of records), matching is a mix of positional and name based mapping:
 
 ```fsharp
-let findPostsByCriteria: (PostSearchCriteria * SignatureSearchCriteria) -> Post list AsyncDb = 
+let findPostsByCriteria: (PostSearchCriteria * SignatureCriteria) -> Post list AsyncDb = 
     sql "select id, blogId, name, title, content, author, 
                 createdAt, modifiedAt, modifiedBy, status 
          from post
