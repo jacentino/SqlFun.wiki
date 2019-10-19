@@ -133,7 +133,7 @@ let findPostsByCriteria: PostSearchCriteria -> Post list AsyncDb =
 When more, than one record is used (e.g. tuple of records), matching is a mix of positional and name based mapping:
 
 ```fsharp
-let findPostsByMoreCriteria: (PostSearchCriteria * SignatureSearchCriteria) -> Post list AsyncDb = 
+let findPostsByCriteria: (PostSearchCriteria * SignatureSearchCriteria) -> Post list AsyncDb = 
     sql "select id, blogId, name, title, content, author, 
                 createdAt, modifiedAt, modifiedBy, status 
          from post
@@ -165,7 +165,7 @@ let getSomePostsByTags: string list -> Post list AsyncDb =
                   createdAt, modifiedAt, modifiedBy, status"
 ```
 
-* use collections of records ([works with MSSQL only, tableValueParamBuilder must be used](https://github.com/jacentino/SqlFun/wiki/Bulk-operations-with-MS-SQL-TVP-parameters)):
+* use collections of records ([works with MSSQL only, MsSql.createDefaultConfig must be used](https://github.com/jacentino/SqlFun/wiki/Bulk-operations-with-MS-SQL-TVP-parameters)):
 
 ```fsharp
 let updateTags: int -> Tag list -> unit AsyncDb = 
