@@ -20,12 +20,12 @@ To leverage non-standard conversion, the configuration of code generator must be
 Let assume, that we'd like to use both param builders, `listDirectParamBuilder` for `int` parameters,
 `listParamBuilder` for all other basic types:
 ```fsharp
-    let generatorConfig = 
-        let defaultConfig = createDefaultConfig createConnection
-        { defaultConfig with
-            paramBuilder = 
-                (listDirectParamBuilder ((=) typeof<int>) string) <+> 
-                (listParamBuilder isSimpleType "@") <+> 
-                defaultConfig.paramBuilder
-        }
+let generatorConfig = 
+    let defaultConfig = createDefaultConfig createConnection
+    { defaultConfig with
+        paramBuilder = 
+            (listDirectParamBuilder ((=) typeof<int>) string) <+> 
+            (listParamBuilder isSimpleType "@") <+> 
+            defaultConfig.paramBuilder
+    }
 ```
