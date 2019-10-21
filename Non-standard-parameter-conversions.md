@@ -24,7 +24,7 @@ Let assume, that we'd like to use both param builders, `listDirectParamBuilder` 
         let defaultConfig = createDefaultConfig createConnection
         { defaultConfig with
             paramBuilder = 
-                (listDirectParamBuilder (string >> Set([string typeof<int>]).Contains) string) <+> 
+                (listDirectParamBuilder (fun t -> t = typeof<int>) string) <+> 
                 (listParamBuilder isSimpleType "@") <+> 
                 defaultConfig.paramBuilder
         }
