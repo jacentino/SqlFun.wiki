@@ -51,9 +51,8 @@ let generatorConfig =
 
 In general, to leverage non-standard conversion, the configuration of code generator must be changed by chaining suitable
 parameter builders.
-
-Let assume, that we'd like to use both param builders, `listDirectParamBuilder` for `int` parameters,
-`listParamBuilder` for all other basic types:
+Assume, that we'd like to use `listDirectParamBuilder` for `int` parameters,
+`listParamBuilder` for all other basic types. We have to chain them using `<+>` operator adding also default parameter builder:
 ```fsharp
 let generatorConfig = 
     let defaultConfig = createDefaultConfig createConnection
