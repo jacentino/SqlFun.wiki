@@ -8,7 +8,7 @@ let getPostsByIds: int array -> DataContext -> Post list =
 To make it work, you have to write initialization code another way:
 ```fsharp 
 let createConnection () = new NpgsqlConnection(connectionString)
-let generatorConfig = NpgSql.createDefaultConfig createConnection
+let generatorConfig = NpgSql.Config.createDefaultConfig createConnection
 
 let sql commandText = sql generatorConfig commandText
 
