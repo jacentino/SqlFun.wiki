@@ -154,7 +154,7 @@ a second record.
 
 Apart from this default mechanism, there are extensions, that allow to:
 
-* use collections of simple values as parameters (listParamBuilder must be used):
+* use collections of simple values as parameters ([listParamBuilder](https://github.com/jacentino/SqlFun/wiki/Non-standard-parameter-conversions) must be used):
 
 ```fsharp
 let getSomePostsByTags: string list -> Post list AsyncDb = 
