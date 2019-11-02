@@ -12,7 +12,7 @@ let sql commandText = sql generatorConfig commandText
 and, if explicit timeouts must be specified:
 ```fsharp 
 let sqlWithTimeout timeout commandText = 
-    sql { generatorConfig with timeout = (Some timeout) } commandText
+    sql (generatorConfig |> addCommandTimeout timeout) commandText
 ```
 that generate code executing inline sql, and:
 ```fsharp 
@@ -22,7 +22,7 @@ let proc name =
 and 
 ```fsharp 
 let procWithTimeout timeout name = 
-    proc { generatorConfig with timeout = (Some timeout) } name
+    proc (generatorConfig |> addCommandTimeout timeout) name
 ```
 generating code for stored procedure execution.  
 
@@ -41,7 +41,7 @@ or with timeout:
 let buildQueryWithTimeout timeout ctx = 
     FinalQueryPart(
         ctx, 
-        { generatorConfig with timeout = (Some timeout) }, 
+        (generatorConfig |> addCommandTimeout timeout), 
         cleanUpTemplate)
 ```
 For asynchronous execution these function should be defined as follows:
@@ -59,19 +59,7 @@ or
 let buildQueryWithTimeout timeout ctx = async {
     return FinalQueryPart(
               ctx, 
-              { generatorConfig with timeout = (Some timeout) }, 
+              (generatorConfig |> addCommandTimeout timeout), 
               cleanUpTemplate)
 }
 ```
-Of course, it's possible to create DataContext and utilize it within the `use` statement:
-```fsharp 
-let createDataContext () = 
-    let c = createConnection()
-    c.Open()
-    c
- 
-use ctx = createDataContext()
-let blog = getBlog id ctx
-    ...
-```    
-but I don't recomend this approach.
