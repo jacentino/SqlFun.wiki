@@ -16,5 +16,5 @@ Array parameter based updates are significantly faster, than simple ones.
 The extension works, when default oracle config is used:
 
 ```fsharp
-let generatorConfig = Oracle.createDefaultConfig createConnection
+let generatorConfig = Oracle.Config.createDefaultConfig createConnection
 ```
