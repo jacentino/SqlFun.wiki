@@ -27,7 +27,7 @@
 
 [Bulk operations with MS SQL TVP parameters](Bulk-operations-with-MS-SQL-TVP-parameters)
 
-[Utilizing PostgreSQL array parameters](Utilizing-PostgreSQL-array-parameters)
+[PostgreSQL array parameters](Utilizing-PostgreSQL-array-parameters)
 
 [PostgreSQL Bulk Copy](PostgreSQL-Bulk-Copy)
 
