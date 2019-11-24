@@ -10,6 +10,8 @@
 [Configuration](Configuration)
 
 [Defining queries](Defining-queries)
+*[Parameters](Defining-queries#Parameters)
+*[Results](Defining-queries#Results)
 
 [Executing queries](Executing-queries)
 
