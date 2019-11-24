@@ -1,9 +1,9 @@
-#### How it works
+### How it works
 [Basic concepts](Basic-concepts)
 
 [Functional way](Functional-way)
 
-#### Basic usage
+### Basic usage
 
 [Configuration](Configuration)
 
@@ -13,7 +13,7 @@
 
 [Transforming query results](Transforming-query-results)
 
-#### Extensions
+### Extensions
 
 [CRUD templates](CRUD-templates)
 
@@ -33,7 +33,7 @@
 
 [Processing large results](Processing-large-results)
 
-#### Tips & tricks
+### Tips & tricks
 
 [Type safety](Type-safety)
 
