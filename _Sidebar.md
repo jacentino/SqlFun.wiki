@@ -1,5 +1,5 @@
 #### How it works
-[Basic concepts](/wiki/Basic-concepts)
+[Basic concepts](/jacentino/SqlFun/wiki/Basic-concepts)
 
 [Functional way](https://github.com/jacentino/SqlFun/wiki/Functional-way)
 
