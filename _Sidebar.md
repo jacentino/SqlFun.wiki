@@ -1,4 +1,4 @@
-![logo](/jacentino/SqlFun/docs/images/sqlfun.png)
+[logo](/jacentino/SqlFun/docs/images/sqlfun.png)
 
 ### How it works
 [Basic concepts](Basic-concepts)
