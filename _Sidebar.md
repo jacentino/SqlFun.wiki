@@ -1,5 +1,7 @@
 [[https://github.com/jacentino/SqlFun/blob/master/docs/images/sqlfun.png|alt=logo]]
 
+### [Home](Home)
+
 ### How it works
 [Basic concepts](Basic-concepts)
 
