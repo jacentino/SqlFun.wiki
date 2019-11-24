@@ -1,11 +1,11 @@
 #### How it works
-[Basic concepts](/jacentino/SqlFun/wiki/Basic-concepts)
+[Basic concepts](Basic-concepts)
 
-[Functional way](https://github.com/jacentino/SqlFun/wiki/Functional-way)
+[Functional way](/jacentino/SqlFun/wiki/Functional-way)
 
 #### Basic usage
 
-[Configuration](https://github.com/jacentino/SqlFun/wiki/Configuration)
+[Configuration](/jacentino/SqlFun/wiki/Configuration)
 
 [Defining queries](https://github.com/jacentino/SqlFun/wiki/Defining-queries)
 
