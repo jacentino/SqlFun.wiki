@@ -1,40 +1,40 @@
 #### How it works
 [Basic concepts](Basic-concepts)
 
-[Functional way](/jacentino/SqlFun/wiki/Functional-way)
+[Functional way](Functional-way)
 
 #### Basic usage
 
-[Configuration](/jacentino/SqlFun/wiki/Configuration)
+[Configuration](Configuration)
 
-[Defining queries](https://github.com/jacentino/SqlFun/wiki/Defining-queries)
+[Defining queries](Defining-queries)
 
-[Executing queries](https://github.com/jacentino/SqlFun/wiki/Executing-queries)
+[Executing queries](Executing-queries)
 
-[Transforming query results](https://github.com/jacentino/SqlFun/wiki/Transforming-query-results)
+[Transforming query results](Transforming-query-results)
 
 #### Extensions
 
-[CRUD templates](https://github.com/jacentino/SqlFun/wiki/CRUD-templates)
+[CRUD templates](CRUD-templates)
 
-[Composite queries](https://github.com/jacentino/SqlFun/wiki/Composite-queries)
+[Composite queries](Composite-queries)
 
-[Custom conversions](https://github.com/jacentino/SqlFun/wiki/Custom-conversions)
+[Custom conversions](Custom-conversions)
 
-[Non-standard parameter conversions](https://github.com/jacentino/SqlFun/wiki/Non-standard-parameter-conversions)
+[Non-standard parameter conversions](Non-standard-parameter-conversions)
 
-[Bulk operations with MS SQL TVP parameters](https://github.com/jacentino/SqlFun/wiki/Bulk-operations-with-MS-SQL-TVP-parameters)
+[Bulk operations with MS SQL TVP parameters](Bulk-operations-with-MS-SQL-TVP-parameters)
 
-[Utilizing PostgreSQL array parameters](https://github.com/jacentino/SqlFun/wiki/Utilizing-PostgreSQL-array-parameters)
+[Utilizing PostgreSQL array parameters](Utilizing-PostgreSQL-array-parameters)
 
-[PostgreSQL Bulk Copy](https://github.com/jacentino/SqlFun/wiki/PostgreSQL-Bulk-Copy)
+[PostgreSQL Bulk Copy](PostgreSQL-Bulk-Copy)
 
-[Oracle array parameters](https://github.com/jacentino/SqlFun/wiki/Oracle-array-parameters)
+[Oracle array parameters](Oracle-array-parameters)
 
-[Processing large results](https://github.com/jacentino/SqlFun/wiki/Processing-large-results)
+[Processing large results](Processing-large-results)
 
 #### Tips & tricks
 
-[Type safety](https://github.com/jacentino/SqlFun/wiki/Type-safety)
+[Type safety](Type-safety)
 
-[Clean result structures](https://github.com/jacentino/SqlFun/wiki/Clean-result-structures)
+[Clean result structures](Clean-result-structures)
