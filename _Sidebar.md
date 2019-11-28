@@ -30,6 +30,8 @@
 [Composite queries](Composite-queries)
 
 [Custom conversions](Custom-conversions)
+* [Simple collection parameters](Non-standard-parameter-conversions#simple-collection-parameters)
+* [TVP parameters](Non-standard-parameter-conversions#TVP-parameters)
 
 [Non-standard parameter conversions](Non-standard-parameter-conversions)
 
