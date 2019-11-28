@@ -23,6 +23,7 @@ SqlFun is a tool for writing data access code in F#.
 * [Combining results](Transforming-query-results#consolidate-many-results-to-one-root-object)
 * [Combine by convention](Transforming-query-results#consolidate-by-convention)
 * [Composing transformations](Transforming-query-results#combining-many-transformations)
+* [Transforming stored procedure results](Transforming-query-results#transforming-stored-procedure-result-tuples)
 
 
 ## Extensions
