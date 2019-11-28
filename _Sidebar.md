@@ -32,7 +32,7 @@
 [Custom conversions](Custom-conversions)
 * [Simple collection parameters](Non-standard-parameter-conversions#simple-collection-parameters)
 * [TVP parameters](Non-standard-parameter-conversions#TVP-parameters)
-
+* [Array parameters](https://github.com/jacentino/SqlFun/wiki/Non-standard-parameter-conversions#array-parameters)
 [Non-standard parameter conversions](Non-standard-parameter-conversions)
 
 [Bulk operations with MS SQL TVP parameters](Bulk-operations-with-MS-SQL-TVP-parameters)
