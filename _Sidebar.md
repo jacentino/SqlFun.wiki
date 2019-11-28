@@ -19,8 +19,11 @@
 
 [Transforming query results](Transforming-query-results)
 * [Joining many results](Transforming-query-results#join-two-or-more-tabular-results-by-some-key)
+* [Join by convention](Transforming-query-results#join-by-convention)
 * [Grouping denormalized results](Transforming-query-results#group-rows-of-one-denormalized-result-by-some-columns)
+* [Group by convention](Transforming-query-results#group-by-convention)
 * [Combining results](Transforming-query-results#consolidate-many-results-to-one-root-object)
+* [Combine by convention](Transforming-query-results#consolidate-byconvention)
 * [Composing transformations](Transforming-query-results#combining-many-transformations)
 
 ### Extensions
