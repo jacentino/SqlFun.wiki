@@ -10,33 +10,42 @@ SqlFun is a tool for writing data access code in F#.
 [Configuration](https://github.com/jacentino/SqlFun/wiki/Configuration)
 
 [Defining queries](https://github.com/jacentino/SqlFun/wiki/Defining-queries)
+* [Parameters](Defining-queries#Parameters)
+* [Results](Defining-queries#Results)
 
-[Executing queries](https://github.com/jacentino/SqlFun/wiki/Executing-queries)
+[Executing queries](Executing-queries)
 
-[Transforming query results](https://github.com/jacentino/SqlFun/wiki/Transforming-query-results)
+[Transforming query results](Transforming-query-results)
+* [Joining many results](Transforming-query-results#join-two-or-more-tabular-results-by-some-key)
+* [Grouping denormalized results](Transforming-query-results#group-rows-of-one-denormalized-result-by-some-columns)
+* [Combining results](Transforming-query-results#consolidate-many-results-to-one-root-object)
+* [Composing transformations](Transforming-query-results#combining-many-transformations)
 
 ## Extensions
 
-[CRUD templates](https://github.com/jacentino/SqlFun/wiki/CRUD-templates)
+[CRUD templates](CRUD-templates)
 
-[Composite queries](https://github.com/jacentino/SqlFun/wiki/Composite-queries)
+[Composite queries](Composite-queries)
 
-[Custom conversions](https://github.com/jacentino/SqlFun/wiki/Custom-conversions)
+[Custom conversions](Custom-conversions)
 
-[Non-standard parameter conversions](https://github.com/jacentino/SqlFun/wiki/Non-standard-parameter-conversions)
+[Non-standard parameter conversions](Non-standard-parameter-conversions)
+* [Simple collection parameters](Non-standard-parameter-conversions#simple-collection-parameters)
+* [TVP parameters](Non-standard-parameter-conversions#tvp-parameters)
+* [Array parameters](Non-standard-parameter-conversions#array-parameters)
 
-[Bulk operations with MS SQL TVP parameters](https://github.com/jacentino/SqlFun/wiki/Bulk-operations-with-MS-SQL-TVP-parameters)
+[Bulk operations with MS SQL TVP parameters](Bulk-operations-with-MS-SQL-TVP-parameters)
 
-[Utilizing PostgreSQL array parameters](https://github.com/jacentino/SqlFun/wiki/Utilizing-PostgreSQL-array-parameters)
+[Utilizing PostgreSQL array parameters](Utilizing-PostgreSQL-array-parameters)
 
-[PostgreSQL Bulk Copy](https://github.com/jacentino/SqlFun/wiki/PostgreSQL-Bulk-Copy)
+[PostgreSQL Bulk Copy](PostgreSQL-Bulk-Copy)
 
-[Oracle array parameters](https://github.com/jacentino/SqlFun/wiki/Oracle-array-parameters)
+[Oracle array parameters](Oracle-array-parameters)
 
-[Processing large results](https://github.com/jacentino/SqlFun/wiki/Processing-large-results)
+[Processing large results](Processing-large-results)
 
 ## Tips & tricks
 
-[Type safety](https://github.com/jacentino/SqlFun/wiki/Type-safety)
+[Type safety](Type-safety)
 
-[Clean result structures](https://github.com/jacentino/SqlFun/wiki/Clean-result-structures)
+[Clean result structures](Clean-result-structures)
