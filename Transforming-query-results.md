@@ -40,6 +40,8 @@ let getPostsWithTags: int -> AsyncDb<Post list> =
 Note, that we can not simply compose two functions, since the result is wrapped in the AsyncDb type.
 For this reason, the transformation is passed to `AsyncDb.map` function.
 
+## Join by convention
+
 When following some simple naming conventions, i.e. 
 * the join key has `Id`, `<Parent>Id` or '<Parent>_id` name in parent record (case insensitive), 
 * the join key has `<Parent>Id` or `<Parent>_id` in child record (case insensitive), 
@@ -82,6 +84,9 @@ let getPostsWithTags: int -> Post list AsyncDb =
     >> AsyncDb.map (group (fun p t -> { p with tags = aliasedAsItem t }))
 ```
 In the example above, there are two 'name' columns. To make it possible to use aliasing, we use `aliasedAsItem` function, that allows to use item_{column name} aliases for detail data. There are also `group3` and `group4` functions.
+
+## Group by convention
+
 There is, of course, convention-based approach, that works when no tranformation of child list is needed and only one child list collection appears in a parent record:
 ```fsharp 
 let getPostsWithTags: int -> Post list AsyncDb = 
@@ -108,6 +113,8 @@ let getBlogWithPosts: int -> Blog AsyncDb =
          where blogId = @id"
     >> AsyncDb.map (fun b p -> { b with posts = p })
 ```
+## Consolidate by convention
+
 As with join, when exactly one property of `<Child> list` exists, more concise way can be used:
 ```fsharp 
 let getBlogWithPosts: int -> Blog AsyncDb = 
