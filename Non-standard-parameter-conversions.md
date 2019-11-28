@@ -1,5 +1,6 @@
 There are also built-in parameter conversions:
 
+### Simple collection parameters
 * `listParamBuilder` modifies sql statement by replacing one parameter with many parameters representing elements of the 
   list. E.g. the query:
   ```sql 
@@ -32,17 +33,17 @@ let generatorConfig =
     createDefaultConfig createConnection
     |> intCollectionsAsLiterals
 ```
-
-* `tableValueParamBuilder` allows to use MS SQL table valued parameters
-  To use it, either MsSql version of createDefaultConfig must be used, or standard configuration modified as follows:
+### TVP parameters
+`tableValueParamBuilder` allows to use MS SQL table valued parameters
+ To use it, either MsSql version of createDefaultConfig must be used, or standard configuration modified as follows:
 ```fsharp
 let generatorConfig = 
     createDefaultConfig createConnection
     |> useTableValuedParameters
 ```
-
-* `arrayParamBuilder` for PostgreSQ: and Oracle, allows to use array parameters 
-  The feature is available when Oracle or PostgreSQL specific `createDefaultConfig` must be used, or standard configuration modified as follows:
+### Array parameters
+`arrayParamBuilder` for PostgreSQ: and Oracle, allows to use array parameters 
+The feature is available when Oracle or PostgreSQL specific `createDefaultConfig` must be used, or standard configuration modified as follows:
 ```fsharp
 let generatorConfig = 
     createDefaultConfig createConnection
