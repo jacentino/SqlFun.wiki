@@ -36,8 +36,6 @@
 * [TVP parameters](Non-standard-parameter-conversions#tvp-parameters)
 * [Array parameters](https://github.com/jacentino/SqlFun/wiki/Non-standard-parameter-conversions#array-parameters)
 
-[Non-standard parameter conversions](Non-standard-parameter-conversions)
-
 [Bulk operations with MS SQL TVP parameters](Bulk-operations-with-MS-SQL-TVP-parameters)
 
 [PostgreSQL array parameters](Utilizing-PostgreSQL-array-parameters)
