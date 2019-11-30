@@ -65,3 +65,19 @@ let generatorConfig =
     }
 ```
 
+### SQLite datetime conversions
+There is no date or datetime data type in SQLite. To store date and time values, one of INTEGER, TEXT or REAL data types should be used. To allow user work with datetime values comfortably, SQlFun provides conversions for string:
+
+```fsharp
+    let generatorConfig = 
+        createDefaultConfig createConnection
+        |> representDatesAsStrings
+```
+
+and for int data type:
+
+```fsharp
+    let generatorConfig = 
+        createDefaultConfig createConnection
+        |> representDatesAsInts
+```
