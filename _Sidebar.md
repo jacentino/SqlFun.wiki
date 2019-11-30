@@ -39,6 +39,7 @@
 * [Simple collection parameters](Non-standard-parameter-conversions#simple-collection-parameters)
 * [TVP parameters](Non-standard-parameter-conversions#tvp-parameters)
 * [Array parameters](Non-standard-parameter-conversions#array-parameters)
+* [SQLite datetime conversions](Non-standard-parameter-conversions#sqlite-datetime-conversions)
 
 [Bulk operations with MS SQL TVP parameters](Bulk-operations-with-MS-SQL-TVP-parameters)
 
