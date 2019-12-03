@@ -6,7 +6,7 @@ There are also built-in parameter conversions:
   ```sql 
   select * from post where id in (@postIds)
   ``` 
-  would be transformed to:
+  executed with ```[1, 2, 3]``` as a parameter, would be transformed to:
    ```sql 
    select * from post where id in (@postIds1, @postIds2, @postIds3)
    ```
