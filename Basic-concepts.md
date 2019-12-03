@@ -45,7 +45,14 @@ module Blogging =
     let getComments: int -> DataContext -> Comment list = ...
 ```
 
-And, since all variables are evaluated and assigned during the first access to the module contents, we obtain some level of type safety almost for free (one unit test per module is needed).
+And, since all variables are evaluated and assigned during the first access to the module contents, we obtain some level of type safety almost for free - it's enough to access one of them, without even calling it, to validate whole module.
+So, writing one unit test per module give us type safety:
+
+```fsharp
+    [<Test>]
+    member this.``Blogging module is valid``() = 
+        Blogging.getBlog |> ignore
+```
 
 
       
