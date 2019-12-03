@@ -36,9 +36,8 @@ A side-effect of code generation is a validation of sql commands and all necessa
 
 So, how to represent whole database API?
 
-It seems, that the most natural way is set of modules.
 Functions described above don't relay on any state, so they don't need a class, carrying state.
-Couple of functions, that are cohesive from some point of view, can be grouped in a module:
+That means, that the most natural way is set of modules. Couple of functions, that are cohesive from some point of view, can be grouped in a module:
 ```fsharp 
 module Blogging =     
     let getBlog: int -> DataContext -> Blog = ...
