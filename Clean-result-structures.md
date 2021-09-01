@@ -29,14 +29,15 @@ we define two structures:
 and define transformations slightly different:
 ```fsharp     
     let getPostsWithComments: int -> Post list AsyncDb = 
-        sql "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy, status 
+        sql "select id, blogId, name, title, content, 
+                    author, createdAt, modifiedAt, modifiedBy, status 
              from post 
              where blogId = @id;
+
              select c.id, c.postId, c.content, c.author, c.createdAt 
              from comment c join post p on c.postId = p.id 
              where p.blogId = @id"
-    >> AsyncDb.map (
-             join (fun p -> p.id) 
-                  (fun c -> c.postId) 
-                  (fun p cl -> { p with comments = cl |> Seq.map (fun c -> c.related)  }))
+    >> AsyncDb.map (join (fun p -> p.id) 
+                         (fun c -> c.postId) 
+                         (fun p cl -> { p with comments = cl |> Seq.map (fun c -> c.related) }))
 ```
