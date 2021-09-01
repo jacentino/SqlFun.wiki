@@ -41,7 +41,7 @@ and define transformations slightly different:
                          (fun c -> c.postId) 
                          (fun p cl -> { p with comments = cl |> Seq.map (fun c -> c.related) }))
 ```
-This approach can be used with convention-based transformations too, but you have to mark a wrapper type (i.e. PostRelated<'a>) with the interface `IChildObject<'a>`:
+This approach can be used with convention-based transformations too, but you have to mark a wrapper type (i.e. PostRelated<'t>) with the interface `IChildObject<'t>`:
 ```fsharp
     type PostRelated<'t> = {
         postId: int
