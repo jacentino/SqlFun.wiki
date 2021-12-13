@@ -27,7 +27,7 @@ We can use it by configuring `sql` function differently.
     let compilationErrors = ref []
     let sql command = Diagnostics.logCompilationErrors compilationErrors sql command
 ```
-The test can use it to both, launch code generation and obtain error report:
+The test can use it to launch code generation as well, as to obtain error report:
 
 ```fsharp 
     [<Test>]
