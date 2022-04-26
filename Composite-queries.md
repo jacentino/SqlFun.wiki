@@ -112,11 +112,11 @@ where the parameter is a query template and return value is a query function. Th
 ```fsharp 
 type FilterByName(string name, next: IQueryPart) =
 
-interface IQueryPart with
-    override this.Combine (template: string) : 't = 
-        let exp = template |> expandTemplate "WHERE-CLAUSE" "where " " and " "name like '%' + @name + '%'"
-        let f = this.Combine<string -> 't> exp
-        f name
+    interface IQueryPart with
+        override this.Combine (template: string) : 't = 
+            let exp = template |> expandTemplate "WHERE-CLAUSE" "where " " and " "name like '%' + @name + '%'"
+            let f = this.Combine<string -> 't> exp
+            f name
 ```
 by passing to next query part modified command template and modified function type, i.e. with additional parameter, then applying provided parameter value to returned function.  
 The last query part in a chain should be an object of the `FinalQueryPart`, that generates needed function and **caches** it.  
