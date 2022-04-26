@@ -13,7 +13,7 @@ order by case
 ```
 The ugly truth is, that whenever a `@param is null` or `order by case` is used, **the query optimizer abandons use of indexes** (at least when we use MS SQL).  
 
-## Recods of options
+## Records of options
 
 With SqlFun, it's easy to change the query with dynamic SQL generation, since the command is an ordinary string, but we have to define our search criteria as a record of options, to take advantage of parameter matching by name (not positionally), e.g.:
 
