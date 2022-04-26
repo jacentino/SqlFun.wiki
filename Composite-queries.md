@@ -47,11 +47,21 @@ Then, we can generate a query from a template, adding parameters containing valu
 
 ```fsharp
 let filterPosts (criteria: PostSearchCriteria list) template = 
-    let template = if criteria.Title.IsSome then template |> expandWhere "title like '%' + @title + '%'" else template
-    let template = if criteria.Content.IsSome then template |> expandWhere "content like '%' + @content + '%'" else template
-    let template = if criteria.Author.IsSome then template |> expandWhere "author = @author" else template
-    let template = if criteria.CreatedBefore.IsSome then template |> expandWhere "createdAt < @createdBefore" else template
-    let template = if criteria.CreatedAfter.IsSome then template |> expandWhere "createdAt > @createdAfter" else template
+    let template = if criteria.Title.IsSome 
+                   then template |> expandWhere "title like '%' + @title + '%'" 
+                   else template
+    let template = if criteria.Content.IsSome 
+                   then template |> expandWhere "content like '%' + @content + '%'" 
+                   else template
+    let template = if criteria.Author.IsSome 
+                   then template |> expandWhere "author = @author" 
+                   else template
+    let template = if criteria.CreatedBefore.IsSome 
+                   then template |> expandWhere "createdAt < @createdBefore" 
+                   else template
+    let template = if criteria.CreatedAfter.IsSome 
+                   then template |> expandWhere "createdAt > @createdAfter" 
+                   else template
     template
 
 let getOrderSql (col, dir) = 
@@ -78,6 +88,7 @@ let findPosts (criteria: PostSearchCriteria list) (order: PostSortOrder) =
                     {{ORDER-BY-CLAUSE}}"
     let query = template |> filterPosts criteria |> sortPostsBy order |> cleanupTemplate
     buildAndMemoizeQuery sql query criteria
+```
 
 ## Query Parts
 
