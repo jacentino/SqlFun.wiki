@@ -45,7 +45,7 @@ type PostSortOrder = SortColumn * SortDirection
 
 Let also define some template expansion helpers:
 
-fsharp```
+```fsharp
 let expandWhere = expandTemplate "WHERE-CLAUSE" "where " " and "
 let expandOrderBy = expandTemplate "ORDER-BY-CLAUSE" "order by " ", "
 ```
