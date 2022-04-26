@@ -114,7 +114,7 @@ type FilterByName(string name, next: IQueryPart) =
 
     interface IQueryPart with
         override this.Combine (template: string) : 't = 
-            let exp = template |> expandTemplate "WHERE-CLAUSE" "where " " and " "name like '%' + @name + '%'"
+            let exp = template |> expandWhere "name like '%' + @name + '%'"
             let f = this.Combine<string -> 't> exp
             f name
 ```
