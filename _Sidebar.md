@@ -32,8 +32,8 @@
 [CRUD templates](CRUD-templates)
 
 [Composite queries](Composite-queries)
-* [Records of options](Composite-queries#Records-of-options)
-* [Query Parts](Composite-queries#Query-Parts)
+* [Records of options](Composite-queries#records-of-options)
+* [Query Parts](Composite-queries#query-parts)
 
 [Custom conversions](Custom-conversions)
 
