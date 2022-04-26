@@ -28,7 +28,7 @@ type PostCriteria =
     }
 ```
 
-and sort order:
+The sort order descriptor can be defined like this:
 
 ```fsharp
 type SortDirection = 
@@ -43,7 +43,14 @@ type SortColumn =
 type PostSortOrder = SortColumn * SortDirection
 ```
 
-Then, we can generate a query from a template, adding parameters containing values:
+Let also define some template expansion helpers:
+
+fsharp```
+let expandWhere = expandTemplate "WHERE-CLAUSE" "where " " and "
+let expandOrderBy = expandTemplate "ORDER-BY-CLAUSE" "order by " ", "
+```
+
+Now, we can generate a query from a template, adding parameters containing values:
 
 ```fsharp
 let filterPosts (criteria: PostSearchCriteria list) template = 
