@@ -19,9 +19,12 @@ With SqlFun, it's easy to change the query with dynamic SQL generation, since th
 A template is a string with placholders, denoted as names in double braces {{PLACEHOLDER-NAME}}, e.g.:
 
 ```fsharp
-let template = "select * from Post {{WHERE-CLAUSE}} {{ORDER-BY-CALUSE}}"
+let template = "select id, blogId, name, title, content, author, createdAt, modifiedAt, modifiedBy 
+                from Post 
+                {{WHERE-CLAUSE}} 
+                {{ORDER-BY-CALUSE}}"
 ```
-The ``expandTemplate placeholder clause separator value template`` function substitutes placeholder with some text, potentially more, than once, e.g:
+The ``expandTemplate placeholder clause separator value template`` function substitutes placeholder with some text, potentially more, than once, adding separators between substitutions and a clause before a first item, e.g:
 
 ```fsharp
 let whereExpanded = 
