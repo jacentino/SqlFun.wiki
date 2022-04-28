@@ -27,7 +27,7 @@ let template = "select id, blogId, name, title, content, author, createdAt, modi
 The ``expandTemplate placeholder clause separator value template`` function substitutes placeholder with some text, potentially more, than once, adding separators between substitutions and a clause before a first item, e.g:
 
 ```fsharp
-let whereExpanded = 
+let templateWithWhereExpanded = 
     template 
     |> expandTemplate "WHERE-CLAUSE" "where " " and " "author = @author"
     |> expandTemplate "WHERE-CLAUSE" "where " " and " "createdAt >= @date"
@@ -36,7 +36,7 @@ let whereExpanded =
 The ``cleanupTemplate template`` function removes remaining placeholders from template, making it valid sql command:
 
 ```fsharp
-let command = cleanupTemplate whereExpanded
+let command = cleanupTemplate templateWithWhereExpanded 
 ```
 
 It's a good habit to define some small templating DSL before implementing template transformations, e.g.:
