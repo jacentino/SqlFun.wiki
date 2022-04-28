@@ -48,7 +48,9 @@ It greatly improves conciseness and readibility:
 ```fsharp
 let whereExpanded = template |> expandWhere "author = @author" |> expandWhere "createdAt >= @date"
 ```
+
 ## Records of options
+With templates, we can generate queries with different number of parameters, depending on data provided, e.g. we can add conditions to the where clause only for parameters that are not ``None``.
 
 Simplest way of managing changeable parameter list is to define our search criteria as a record of options. It allows to take advantage of parameter matching by name (not positionally), e.g.:
 
