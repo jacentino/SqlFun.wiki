@@ -13,9 +13,44 @@ order by case
 ```
 The ugly truth is, that whenever a `@param is null` or `order by case` is used, **the query optimizer abandons use of indexes** (at least when we use MS SQL).  
 
+## Simple templating
+
+With SqlFun, it's easy to change the query with dynamic SQL generation, since the command is an ordinary string. It even provides simple templating module, based on ordinary string manipulation.
+A template is a string with placholders, denoted as names in double braces {{PLACEHOLDER-NAME}}, e.g.:
+
+```fsharp
+let template = "select * from Post {{WHERE-CLAUSE}} {{ORDER-BY-CALUSE}}"
+```
+The ``expandTemplate placeholder clause separator value template`` function substitutes placeholder with some text, potentially more, than once, e.g:
+
+```fsharp
+let whereExpanded = 
+    template 
+    |> expandTemplate "WHERE-CLAUSE" "where " " and " "author = @author"
+    |> expandTemplate "WHERE-CLAUSE" "where " " and " "createdAt >= @date"
+```
+
+The ``cleanupTemplate template`` function removes remaining placeholders from template, making it valid sql command:
+
+```fsharp
+let command = cleanupTemplate whereExpanded
+```
+
+It's a good habit to define some small templating DSL before implementing template transformations, e.g.:
+
+```fsharp
+let expandWhere = expandTemplate "WHERE-CLAUSE" "where " " and "
+let expandOrderBy = expandTemplate "ORDER-BY-CLAUSE" "order by " ", "
+```
+
+It greatly improves conciseness and readibility:
+
+```fsharp
+let whereExpanded = template |> expandWhere "author = @author" |> expandWhere "createdAt >= @date"
+```
 ## Records of options
 
-With SqlFun, it's easy to change the query with dynamic SQL generation, since the command is an ordinary string, but we have to define our search criteria as a record of options, to take advantage of parameter matching by name (not positionally), e.g.:
+Simplest way of managing changeable parameter list is to define our search criteria as a record of options. It allows to take advantage of parameter matching by name (not positionally), e.g.:
 
 ```fsharp 
 type PostCriteria =
@@ -41,13 +76,6 @@ type SortColumn =
     | Author
 
 type PostSortOrder = SortColumn * SortDirection
-```
-
-Let also define some template expansion helpers:
-
-```fsharp
-let expandWhere = expandTemplate "WHERE-CLAUSE" "where " " and "
-let expandOrderBy = expandTemplate "ORDER-BY-CLAUSE" "order by " ", "
 ```
 
 Now, we can generate a query from a template, adding parameters containing values:
