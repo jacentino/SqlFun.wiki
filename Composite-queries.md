@@ -13,7 +13,7 @@ order by case
 ```
 The ugly truth is, that whenever a `@param is null` or `order by case` is used, **the query optimizer abandons use of indexes** (at least when we use MS SQL).  
 
-## Simple templating
+## Templating
 
 With SqlFun, it's easy to change the query with dynamic SQL generation, since the command is an ordinary string. It even provides simple templating module, based on ordinary string manipulation.
 A template is a string with placholders, denoted as names in double braces {{PLACEHOLDER-NAME}}, e.g.:
@@ -24,7 +24,7 @@ let template = "select id, blogId, name, title, content, author, createdAt, modi
                 {{WHERE-CLAUSE}} 
                 {{ORDER-BY-CALUSE}}"
 ```
-The ``expandTemplate placeholder clause separator value template`` function substitutes placeholder with some text, potentially more, than once, adding separators between substitutions and a clause before a first item, e.g:
+The `expandTemplate placeholder clause separator value template` function substitutes placeholder with some text, potentially more, than once, adding separators between substitutions and a clause before a first item, e.g:
 
 ```fsharp
 let templateWithWhereExpanded = 
@@ -33,7 +33,7 @@ let templateWithWhereExpanded =
     |> expandTemplate "WHERE-CLAUSE" "where " " and " "createdAt >= @date"
 ```
 
-The ``cleanupTemplate template`` function removes remaining placeholders from template, making it valid sql command:
+The `cleanupTemplate template` function removes remaining placeholders from template, making it valid sql command:
 
 ```fsharp
 let command = cleanupTemplate templateWithWhereExpanded 
@@ -49,7 +49,7 @@ let expandOrderBy = expandTemplate "ORDER-BY-CLAUSE" "order by " ", "
 It greatly improves conciseness and readibility:
 
 ```fsharp
-let whereExpanded = template |> expandWhere "author = @author" |> expandWhere "createdAt >= @date"
+let templateWithWhereExpanded = template |> expandWhere "author = @author" |> expandWhere "createdAt >= @date"
 ```
 
 ## Records of options
