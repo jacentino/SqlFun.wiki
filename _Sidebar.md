@@ -32,7 +32,7 @@
 [CRUD templates](CRUD-templates)
 
 [Composite queries](Composite-queries)
-* [Simple templating](Composite-queries#simple-templating)
+* [Templating](Composite-queries#templating)
 * [Records of options](Composite-queries#records-of-options)
 * [Query Parts](Composite-queries#query-parts)
 
