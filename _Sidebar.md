@@ -59,3 +59,7 @@
 [Type safety](Type-safety)
 
 [Clean result structures](Clean-result-structures)
+
+### Limitations
+
+[SchemaOnly](SchemaOnly)
