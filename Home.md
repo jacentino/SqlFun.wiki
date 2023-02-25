@@ -58,3 +58,7 @@ SqlFun is a tool for writing data access code in F#.
 [Type safety](Type-safety)
 
 [Clean result structures](Clean-result-structures)
+
+## Limitations
+
+[SchemaOnly](Limitations)
